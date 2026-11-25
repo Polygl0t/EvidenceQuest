@@ -1,0 +1,130 @@
+\section{Live vs.\ Local Study}
+\label{app:livelocal}
+
+Ten models attempted the 120 tasks once in each environment (2,400 attempts, 1,200 pairs). Decoding and agent settings, the system prompt and the tool set are identical within each pair. Table~\ref{tab:ll-models} reports accuracy per model.
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccrrrrrrrr@{}}
+\toprule
+\textbf{Model} & \textbf{Live \% [95\% CI]} & \textbf{Local \% [95\% CI]} & $\Delta$ & \textbf{Both} & \textbf{Live only} & \textbf{Local only} & \textbf{Disagr.\ \%} & \textbf{Noise \%} & $p$ & \textbf{Holm} $p$ \\
+\midrule
+Qwen3.8-27B & 99.2 [95.4, 99.9] & 98.3 [94.1, 99.5] & $-0.8$ & 118 & 1 & 0 & 0.8 & 2.5 & 1.000 & 1.000 \\
+Qwen3.6-35B-A3B & 94.2 [88.4, 97.1] & 99.2 [95.4, 99.9] & $+5.0$ & 113 & 0 & 6 & 5.0 & 6.4 & 0.031 & 0.250 \\
+S5-Nano$^\ast$ & 79.2 [71.1, 85.5] & 78.3 [70.1, 84.8] & $-0.8$ & 84 & 11 & 10 & 17.5 & 33.5 & 1.000 & 1.000 \\
+Qwen3.5-4B$^\ast$ & 65.0 [56.1, 72.9] & 80.0 [72.0, 86.2] & $+15.0$ & 67 & 11 & 29 & 33.3 & 39.9 & 0.006 & 0.058 \\
+LFM2.5-24B-A2B & 50.0 [41.2, 58.8] & 44.2 [35.6, 53.1] & $-5.8$ & 34 & 26 & 19 & 37.5 & 49.8 & 0.371 & 1.000 \\
+Qwen3-4B & 35.8 [27.8, 44.7] & 38.3 [30.1, 47.3] & $+2.5$ & 26 & 17 & 20 & 30.8 & 46.7 & 0.743 & 1.000 \\
+Tucano3-4B-Instruct$^\ast$ & 28.3 [21.0, 37.0] & 33.3 [25.5, 42.2] & $+5.0$ & 26 & 8 & 14 & 18.3 & 42.7 & 0.286 & 1.000 \\
+AMALIA-9B-0626-DPO & 5.0 [2.3, 10.5] & 4.2 [1.8, 9.4] & $-0.8$ & 2 & 4 & 3 & 5.8 & 8.7 & 1.000 & 1.000 \\
+lumi-4B$^\ast$ & 0.0 [0.0, 3.1] & 11.7 [7.1, 18.6] & $+11.7$ & 0 & 0 & 14 & 11.7 & 11.0 & $<$0.001 & 0.001 \\
+Gemma-3-Gaia-PT-BR-4B$^\ast$ & 0.0 [0.0, 3.1] & 1.7 [0.5, 5.9] & $+1.7$ & 0 & 0 & 2 & 1.7 & 1.7 & 0.500 & 1.000 \\
+\midrule
+All & 45.7 [42.9, 48.5] & 48.9 [46.1, 51.7] & $+3.2$ & 470 & 78 & 117 & 16.3 & -- & 0.006 & -- \\
+\bottomrule
+\end{tabular}
+\caption{Live and local accuracy per model (120 tasks each). $\Delta$: local minus live, in percentage points. \emph{Both}, \emph{Live only}, \emph{Local only}: tasks solved in both environments or in one. \emph{Disagr.}: share of tasks with different outcomes. \emph{Noise}: $2\bar{p}(1-\bar{p})$ with $\bar{p}$ the mean accuracy over both runs, the largest disagreement that two independent samples of the same model could produce in the same environment. $p$: exact two-sided McNemar test; Holm correction over the ten models. $^\ast$Live run with degraded web search.}
+\label{tab:ll-models}
+\end{table*}
+
+Seven of the ten models move by 5\pp or less, well inside their confidence intervals. Ranking is preserved (Pearson $r=0.99$, Spearman $\rho=0.95$, Kendall $\tau=0.86$): of the 45 model pairs, three swap order and one is tied in one environment; one swap is a one-task difference at the ceiling and the other two are caused by live search failures. Per-task solve counts correlate at $r=0.66$ between environments, and 92 of 120 tasks are within one solver of each other.
+
+\subsection{Degraded Live Search}
+
+We call a live run \emph{search-degraded} when more than 10\% of its \tool{web\_search} responses failed or came back empty, or more than 10\% of its judged result lists were irrelevant. A result list counts as irrelevant when none of the query's content words occurs in it; on healthy runs this check flags 0--4\% of lists in either environment, which bounds its false-positive rate. Five runs qualify (Table~\ref{tab:ll-degraded}). All timeouts are the same transport error against the search endpoint, and empty responses come back even for simple queries. Two runs show the outage starting during the run: the first searching attempts succeed and nearly every later one fails. The five healthy live runs saw 0--3\% failures, 0--5\% empty lists and 0--3\% irrelevant lists.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+\textbf{Run start} & \textbf{Model} & \textbf{Failed} & \textbf{Empty} & \textbf{Irrel.} \\
+\midrule
+9 Nov & S5-Nano & 33 & 60 & -- \\
+9 Nov & Qwen3.5-4B & 42 & 56 & -- \\
+13 Nov & Tucano3-4B-Instr. & 70 & 25 & -- \\
+14 Nov & Gemma-3-Gaia-4B & 0 & 99 & -- \\
+19 Nov & lumi-4B & 6 & 9 & 94 \\
+\bottomrule
+\end{tabular}
+\caption{The five search-degraded live runs (start dates in 2026): share (\%) of \tool{web\_search} responses that failed, were empty, or were judged irrelevant.}
+\label{tab:ll-degraded}
+\end{table}
+
+\begin{table}[h]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\textbf{Model} & \textbf{Att.} & \textbf{Live} & \textbf{Local} & $p$ & \textbf{Others} \\
+\midrule
+Qwen3.5-4B & 67 & 37 & 52 & 0.004 & 41 / 44 of 53 \\
+S5-Nano & 65 & 47 & 48 & 1.000 & 48 / 46 of 55 \\
+Tucano3-4B-Instr. & 92 & 18 & 27 & 0.049 & 16 / 13 of 28 \\
+Gemma-3-Gaia & 36 & 0 & 1 & 1.000 & 0 / 1 of 84 \\
+lumi-4B & 64 & 0 & 13 & $<$0.001 & 0 / 1 of 56 \\
+\bottomrule
+\end{tabular}
+\caption{Attempts hit by degraded live search (every search failed or was empty; for lumi-4B, most judged lists irrelevant). \emph{Live} / \emph{Local}: tasks solved among these attempts in each environment (uncorrected McNemar $p$). \emph{Others}: live / local solves on the remaining attempts.}
+\label{tab:ll-broken}
+\end{table}
+
+Table~\ref{tab:ll-broken} isolates the affected attempts. For Qwen3.5-4B, the local advantage comes entirely from the outage: its broken-search attempts hit the step limit 27 times live against 8 locally and take 4.6 times longer, because every search waits for a timeout. S5-Nano reacts to the same outage in the same way (its Wikipedia calls rise from 28 locally to 254 live) but converts the fallback and the structured tools into answers. Tucano3-4B-Instruct sits in between. For lumi-4B, the search engine returned well-formed but unrelated result lists for the whole run; for one query about a national park, eight consecutive calls returned pages such as a nutrition guide, a sports merchandise store and company registries, different at each repetition. Locally the same task takes three steps. Live, the model issues the same search in all 20 steps and never reaches the statistics tool; across its 64 affected attempts it makes 1,083 searches live against 541 locally.
+
+\subsection{Families, Behavior and Failure Signatures}
+
+\begin{table}[h]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \textbf{A} & \textbf{B} & \textbf{C} & \textbf{D} & \textbf{E} & \textbf{F} \\
+\midrule
+All runs, live & 57.8 & 50.4 & 44.2 & 34.2 & 37.3 & 32.5 \\
+All runs, local & 61.5 & 60.0 & 41.5 & 40.0 & 40.0 & 30.8 \\
+Healthy runs, live & 68.9 & 60.7 & 57.7 & 45.0 & 48.0 & 41.7 \\
+Healthy runs, local & 68.1 & 66.4 & 50.0 & 46.7 & 49.3 & 43.3 \\
+\bottomrule
+\end{tabular}
+\caption{Accuracy (\%) per task family, pooled over the ten models and over the five models with healthy live search.}
+\label{tab:ll-families}
+\end{table}
+
+The difficulty ordering of the families is preserved (Table~\ref{tab:ll-families}): single-value families are easier than expressions in both environments. The largest shift, family B, comes mostly from two degraded runs and from LFM2.5-24B-A2B.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Model} & \textbf{Max steps} & \textbf{Code err.} & \textbf{Repeat} \\
+\midrule
+Qwen3.8-27B & 1 / 2 & 3 / 3 & 0 / 2 \\
+Qwen3.6-35B-A3B & 2 / 0 & 4 / 5 & 1 / 0 \\
+S5-Nano & 21 / 19 & 1 / 2 & 0 / 1 \\
+Qwen3.5-4B & 24 / 12 & 1 / 1 & 26 / 18 \\
+LFM2.5-24B-A2B & 35 / 41 & 15 / 18 & 17 / 22 \\
+Qwen3-4B & 34 / 29 & 34 / 15 & 57 / 55 \\
+Tucano3-4B-Instruct & 66 / 57 & 3 / 2 & 55 / 49 \\
+AMALIA-9B-0626-DPO & 71 / 78 & 93 / 95 & 69 / 70 \\
+lumi-4B & 86 / 74 & 9 / 15 & 86 / 73 \\
+Gemma-3-Gaia-PT-BR-4B & 76 / 79 & 73 / 76 & 38 / 46 \\
+\bottomrule
+\end{tabular}
+\caption{Model-side failure signatures, live / local (\%): attempts ending at the step limit, steps whose code fails, and steps whose code repeats an earlier step of the same attempt.}
+\label{tab:ll-signatures}
+\end{table}
+
+Model-side failure signatures reproduce (Table~\ref{tab:ll-signatures}; $r=0.97$, 0.98 and 0.98 across models for the three rates). The two models at the floor fail in the same way in both environments: one cannot write runnable code (73\% and 76\% of its steps fail, mostly with syntax errors), and the other writes code that runs but parses tool output with brittle string operations that fail on the Markdown the tools return. The tool mix is nearly identical: \tool{web\_search} accounts for 34\% of calls live and 33\% locally, and \tool{ibge\_dados} for 31\% and 33\%. The only large shift is in Wikipedia calls, which the three timeout runs inflate.
+
+\subsection{What the Local Environment Does Not Reproduce}
+
+The local mode reproduces deterministic live failures and not transient ones: the 1,097 timeouts, the 1,015 empty and 887 irrelevant result lists, rate-limit and gateway errors from third-party sites, and 101 live 403 responses from one agency's web pages. It instead returns 404 for URLs outside the snapshot (280 cases, mostly guessed URLs). Local search never comes back empty, because BM25 always returns a top-$k$ list; with a working live search this was also rare (0--5\% of responses in healthy runs).
+
+The closed-world index sometimes hides a shortcut. The clearest case is a task that asks for the municipality with the largest area in one state: live, a search snippet from a list page names the answer, and three models solve the task from it; the local index has no such snippet, the list page itself is refused in both environments, and those models fail locally, whereas models that use the statistics tool's state ranking solve the task in both. One model shows a notable drop on the ranking family locally (15 solved live, 7 locally) because it searches instead of querying the structured tool. The effect is small and goes both ways: pooled family differences on healthy runs stay within $\pm 8$\pp.

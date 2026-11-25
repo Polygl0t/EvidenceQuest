@@ -1,0 +1,101 @@
+\section{Pass@3: Additional Results}
+\label{app:pass3}
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+\textbf{Model} & \textbf{Type} & \textbf{Acc.\ \%} & \textbf{SE} & \textbf{Pass@3 \%} & \textbf{Tasks solved} & \textbf{Max steps \%} & \textbf{Avg.\ tokens} \\
+\midrule
+DeepSeek-V4.1-Flash & API & 99.17 & 0.48 & 100.00 & 120 & 0.83 & 47,112 \\
+Qwen3.8-27B & open & 99.17 & 0.83 & 99.17 & 119 & 0.83 & 44,750 \\
+GLM-5.3-Flash & API & 97.22 & 0.93 & 100.00 & 120 & 0.28 & 38,111 \\
+GPT-6-Luna & API & 94.72 & 1.18 & 100.00 & 120 & 1.11 & 41,961 \\
+Qwen3.6-35B-A3B & open & 94.17 & 2.15 & 94.17 & 113 & 4.17 & 90,574 \\
+Mistral-Small-1126 & API & 81.39 & 2.92 & 90.83 & 109 & 4.17 & 83,344 \\
+Qwen3.5-4B & open & 78.33 & 3.78 & 78.33 & 94 & 8.33 & 113,428 \\
+Tucano3-35B-A3B-Think & open & 76.67 & 3.84 & 77.50 & 93 & 12.50 & 101,542 \\
+S5-Nano & open & 75.00 & 3.91 & 76.67 & 92 & 21.39 & 149,995 \\
+Tucano3-35B-A3B-Instruct & open & 67.50 & 4.26 & 68.33 & 82 & 23.33 & 129,100 \\
+GPT-5.4-Nano & API & 53.61 & 2.99 & 86.67 & 104 & 4.44 & 58,529 \\
+LFM2.5-24B-A2B & open & 48.61 & 4.56 & 49.17 & 59 & 35.28 & 166,495 \\
+Tucano3-4B-Instruct & open & 34.44 & 3.88 & 45.00 & 54 & 59.44 & 250,629 \\
+Qwen3-4B & open & 33.61 & 4.11 & 38.33 & 46 & 33.33 & 157,503 \\
+Tucano3-4B-Think & open & 21.11 & 3.23 & 30.83 & 37 & 60.28 & 325,004 \\
+Qwen3.5-2B & open & 17.50 & 3.48 & 17.50 & 21 & 73.33 & 754,477 \\
+lumi-4B & open & 15.83 & 3.35 & 15.83 & 19 & 68.61 & 699,752 \\
+Qwen3-1.7B & open & 12.50 & 2.71 & 18.33 & 22 & 42.22 & 196,688 \\
+Tucano3-1.5B-Instruct & open & 5.28 & 1.76 & 8.33 & 10 & 84.72 & 333,035 \\
+Qwen3.5-0.8B & open & 5.00 & 2.00 & 5.00 & 6 & 85.83 & 748,796 \\
+Tucano3-1.5B-Think & open & 3.61 & 1.30 & 7.50 & 9 & 61.67 & 319,535 \\
+AMALIA-9B-0626-DPO & open & 1.67 & 0.87 & 3.33 & 4 & 78.33 & 374,234 \\
+Tucano3-0.5B-Instruct & open & 0.83 & 0.62 & 1.67 & 2 & 83.61 & 329,706 \\
+Qwen3-0.6B & open & 0.28 & 0.28 & 0.83 & 1 & 66.94 & 166,908 \\
+Gemma-3-Gaia-PT-BR-4B & open & 0.00 & 0.00 & 0.00 & 0 & 75.83 & 320,523 \\
+Tucano3-0.5B-Think & open & 0.00 & 0.00 & 0.00 & 0 & 86.67 & 546,942 \\
+\bottomrule
+\end{tabular}
+\caption{Full leaderboard in the local environment (120 tasks $\times$ 3 attempts). \emph{SE}: standard error of answer accuracy across tasks. \emph{Tasks solved}: tasks solved in at least one attempt. \emph{Max steps}: share of attempts that used the whole step budget without an answer. \emph{Avg.\ tokens}: mean prompt plus generated tokens per attempt.}
+\label{tab:full-leaderboard}
+\end{table*}
+
+Table~\ref{tab:full-leaderboard} extends Table~\ref{tab:leaderboard} with standard errors, the share of attempts that end at the step limit, and token usage. Weak models rarely answer wrongly; they fail to answer: the max-steps rate exceeds 60\% for most models below 25\% accuracy, and token usage grows by an order of magnitude from the top to the bottom of the table.
+
+\paragraph{Models.} Table~\ref{tab:models} lists the sources we cite for the evaluated models.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{3.4cm}p{3.9cm}@{}}
+\toprule
+\textbf{Models} & \textbf{Source} \\
+\midrule
+Qwen3 (0.6B, 1.7B, 4B) & \citet{yang2025qwen3} \\
+Qwen3.5 (0.8B, 2B, 4B) & \citet{qwen2026qwen35} \\
+Qwen3.6-35B-A3B, Qwen3.8-27B & \citet{qwen2026qwen38} \\
+LFM2.5-24B-A2B & \citet{liquid2026lfm25} \\
+Tucano3 (Instruct, Think) & \citet{correa2026tucano3} \\
+S5-Nano & \citet{maritaca2026s5nano} \\
+Gemma-3-Gaia-PT-BR-4B & \citet{camilo2025gaia} \\
+AMALIA-9B-0626-DPO & \citet{simplicio2026amalia} \\
+lumi-4B & \citet{ceia2026lumi} \\
+GPT-6-Luna, GPT-6.1-Sol, GPT-6.1-Terra & \citet{openai2026gpt6} \\
+GPT-5.4-Nano & \citet{openai2026gpt54nano} \\
+DeepSeek-V4.1-Flash & \citet{deepseek2026v41flash} \\
+DeepSeek-V4-Pro & \citet{deepseek2026v4} \\
+GLM-5.3-Flash & \citet{zai2026glm53} \\
+Mistral-Small-1126, Mistral-Medium-1126 & \citet{mistral2026small4} \\
+\bottomrule
+\end{tabular}
+\caption{Sources for the evaluated models (all studies). The suffix 1126 of the Mistral models is the date of our runs (November 2026), but it is referred in their API by the suffix ``-latest''.}
+\label{tab:models}
+\end{table}
+
+\paragraph{Scaling.} Table~\ref{tab:scaling} shows accuracy by size within each family that has at least three sizes. The larger Qwen models continue the trend (Qwen3.6-35B-A3B 94.2\%, Qwen3.8-27B 99.2\%). At 4B parameters scores range from 0\% to 78.3\%, so the benchmark also separates training recipes at fixed size. The Portuguese-adapted models in the pool score well below the best multilingual model of their size (Tucano3-4B-Instruct 34.4\%, Gemma-3-Gaia-PT-BR-4B 0\%, and the 9B AMALIA model 1.7\%, against 78.3\% for Qwen3.5-4B; Tucano3-35B-A3B-Think 76.7\% against 94.2\% for Qwen3.6-35B-A3B).
+
+\begin{table}[h]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Family} & \textbf{Small} & \textbf{Medium} & \textbf{4B} & \textbf{35B} \\
+\midrule
+Qwen3 & 0.3 & 12.5 & 33.6 & -- \\
+Qwen3.5 & 5.0 & 17.5 & 78.3 & -- \\
+Tucano3-Instruct & 0.8 & 5.3 & 34.4 & 67.5 \\
+Tucano3-Think & 0.0 & 3.6 & 21.1 & 76.7 \\
+\bottomrule
+\end{tabular}
+\caption{Accuracy (\%) by model size within each family. Small and medium sizes are 0.6B and 1.7B for Qwen3, 0.8B and 2B for Qwen3.5, and 0.5B and 1.5B for Tucano3.}
+\label{tab:scaling}
+\end{table}
+
+\paragraph{Single-value tasks vs.\ expressions.} Top-tier models keep at least 90\% on the expression families (Qwen3.8-27B: 99\% on single-value tasks and 100\% on expressions), mid-tier models collapse on them (S5-Nano 90\% and 44\%, LFM2.5-24B-A2B 61\% and 23\%, Qwen3-4B 44\% and 11\%), and the remaining frontier errors also sit mostly in expressions (GPT-6-Luna 96\% and 91\%).
+
+\paragraph{Stability.} For API models, accuracy varies little between the three attempts (GPT-6-Luna 92.5--96.7\%, Mistral-Small 79.2--83.3\%, GPT-5.4-Nano 51.7--55.0\%), so a single run estimates the level well. Which tasks a model solves varies much more: GPT-5.4-Nano solves 87\% of tasks at least once and 23\% in every attempt, and Mistral-Small 91\% and 68\%.
+
+\paragraph{Replay.} For ten open-weight models the three attempts at a task usually issue similar sequences of tool calls with identical observations: Qwen3.8-27B and Qwen3.5-4B on 120 of 120 tasks, Qwen3.6-35B-A3B on 119, Qwen3.5-2B on 118, Qwen3.5-0.8B on 109 of 111, lumi-4B on 94 of 96, Tucano3-35B-A3B-Think on 117, LFM2.5-24B-A2B on 107, S5-Nano on 102 of 120 and Tucano3-35B-A3B-Instruct on 103 of 117. Because the environment is deterministic, repeated attempts isolate the effect of sampling (temperature and top-$p$). For these models, sampling under the serving stack's defaults produced very similar trajectories three times, making their pass@3 equal to their pass@1.

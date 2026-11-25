@@ -1,0 +1,88 @@
+name: "\U0001F41B Bug Report"
+description: Submit a bug report to help us improve EvidenceQuest
+labels: [ "bug" ]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to fill out this bug report! 🤗
+
+        Before you submit:
+
+          - Check the [contributing guide](https://github.com/Polygl0t/EvidenceQuest/blob/main/CONTRIBUTING.md) to see how we handle issues.
+          - Search the open issues to make sure the bug has not already been reported.
+
+  - type: textarea
+    id: system-info
+    attributes:
+      label: System Info
+      description: |
+        Please share your system info with us. Include:
+        - Cluster (Marvin, Bender) or local machine
+        - GPU / partition used (for local `transformers` / `vLLM` models)
+        - Model type (`litellm`, `transformers`, or `vllm`) and model ID
+        - Python version and relevant package versions (e.g. `smolagents`, `transformers`, `datasets`, `vllm`)
+      placeholder: "cluster, partition, model type, python version, package versions, ..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: who-can-help
+    attributes:
+      label: Who can help?
+      description: |
+        All issues are read by the maintainers. If you know the relevant part of the harness,
+        mention it here (e.g. `src/evidencequest/run_eval.py`, `src/evidencequest/utils.py`, `src/evidencequest/tools.py`, `data/`, `slurm/`), or tag
+        the maintainer (@Nkluge-correa). Otherwise, leave this blank and the issue will be routed
+        accordingly.
+      placeholder: "@Nkluge-correa, e.g. src/evidencequest/run_eval.py or src/evidencequest/utils.py"
+
+  - type: checkboxes
+    id: information-source
+    attributes:
+      label: Information
+      description: 'The problem arises when using:'
+      options:
+        - label: "An existing script in the repository (e.g. `src/evidencequest/run_eval.py` or a script under `slurm/`)"
+        - label: "My own modified or new scripts"
+
+  - type: checkboxes
+    id: information-area
+    attributes:
+      label: Area
+      description: "The area of the harness I am working with is:"
+      options:
+        - label: "Model loading (`litellm` / `transformers` / `vllm`)"
+        - label: "Agent tools (web search, Wikipedia, webpage visit)"
+        - label: "Code execution / Python interpreter"
+        - label: "Dataset (`data/`)"
+        - label: "Scoring / results"
+        - label: "SLURM / HPC (`slurm/`)"
+        - label: "Other / utilities (`src/evidencequest/utils.py`, `src/evidencequest/patches.py`)"
+
+  - type: textarea
+    id: reproduction
+    validations:
+      required: true
+    attributes:
+      label: Reproduction
+      description: |
+        Please provide steps to reproduce the problem, including any relevant commands, model IDs,
+        SLURM files, and error messages. Use code blocks to format code and tracebacks — do not use
+        screenshots, as they are hard to read and cannot be copy-pasted.
+      placeholder: |
+        Steps to reproduce the behavior:
+
+          1.
+          2.
+          3.
+
+        Error message / stack trace:
+
+  - type: textarea
+    id: expected-behavior
+    validations:
+      required: true
+    attributes:
+      label: Expected behavior
+      description: "A clear and concise description of what you would expect to happen."

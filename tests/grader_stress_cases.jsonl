@@ -1,0 +1,350 @@
+{"id": "date-01", "answer_type": "date", "ground_truth": "28/08/1993", "answer": "28/08/1993", "expect": true, "note": "identity"}
+{"id": "date-02", "answer_type": "date", "ground_truth": "28/08/1993", "answer": "1993-08-28", "expect": true, "note": "ISO answer"}
+{"id": "date-03", "answer_type": "date", "ground_truth": "28/08/1993", "answer": "28-08-1993", "expect": true, "note": "dash separators"}
+{"id": "date-04", "answer_type": "date", "ground_truth": "28/08/1993", "answer": "28.08.1993", "expect": true, "note": "dot separators"}
+{"id": "date-05", "answer_type": "date", "ground_truth": "28/08/1993", "answer": "28 de agosto de 1993", "expect": true, "note": "pt-BR long form"}
+{"id": "date-06", "answer_type": "date", "ground_truth": "1/7/2019", "answer": "1º de julho de 2019", "expect": true, "note": "ordinal marker plus long form"}
+{"id": "date-07", "answer_type": "date", "ground_truth": "1/7/2019", "answer": "1.º de julho de 2019", "expect": true, "note": "ordinal marker with a dot"}
+{"id": "date-08", "answer_type": "date", "ground_truth": "05/03/1988", "answer": "5/3/1988", "expect": true, "note": "leading zeros omitted"}
+{"id": "date-09", "answer_type": "date", "ground_truth": "1993-08-28", "answer": "28/08/1993", "expect": true, "note": "ISO gold"}
+{"id": "date-10", "answer_type": "date", "ground_truth": "28/08/1993", "answer": "28/08/1993.", "expect": true, "note": "trailing period"}
+{"id": "date-11", "answer_type": "date", "ground_truth": "1/1/2000", "answer": "01/01/2000", "expect": true, "note": "leading zeros added"}
+{"id": "date-12", "answer_type": "date", "ground_truth": "31/12/1999", "answer": "31 de dezembro de 1999", "expect": true, "note": "long form"}
+{"id": "date-13", "answer_type": "date", "ground_truth": "15/09/2005", "answer": "15/09/2005", "expect": true, "note": "identity"}
+{"id": "date-14", "answer_type": "date", "ground_truth": "2000-01-01", "answer": "1 de janeiro de 2000", "expect": true, "note": "ISO gold, long answer"}
+{"id": "date-15", "answer_type": "date", "ground_truth": "29/02/2016", "answer": "29/02/2016", "expect": true, "note": "leap day"}
+{"id": "date-16", "answer_type": "date", "ground_truth": "28/08/1993", "answer": "28/8/1993", "expect": true, "note": "single-digit month"}
+{"id": "date-17", "answer_type": "date", "ground_truth": "07/09/1822", "answer": "7 de setembro de 1822", "expect": true, "note": "long form"}
+{"id": "date-18", "answer_type": "date", "ground_truth": "12/10/1991", "answer": "12/10/1991 ", "expect": true, "note": "trailing whitespace"}
+{"id": "date-19", "answer_type": "date", "ground_truth": "01/05/1943", "answer": "1º de maio de 1943", "expect": true, "note": "long form"}
+{"id": "date-20", "answer_type": "date", "ground_truth": "2022-11-15", "answer": "15/11/2022", "expect": true, "note": "ISO gold, slash answer"}
+{"id": "date-21", "answer_type": "date", "ground_truth": "28/08/1993", "answer": "28 de agosto de 1993.", "expect": true, "note": "long form with a trailing period"}
+{"id": "date-22", "answer_type": "date", "ground_truth": "28/08/1993", "answer": "1993-28-08", "expect": false, "note": "day and month swapped in ISO order"}
+{"id": "date-23", "answer_type": "date", "ground_truth": "07/09/1822", "answer": "09/07/1822", "expect": false, "note": "day and month swapped"}
+{"id": "date-24", "answer_type": "date", "ground_truth": "01/05/1943", "answer": "1º de maio", "expect": false, "note": "year omitted"}
+{"id": "date-25", "answer_type": "date", "ground_truth": "29/02/2016", "answer": "2016-02-30", "expect": false, "note": "impossible day"}
+{"id": "date-26", "answer_type": "date", "ground_truth": "28/08/1993", "answer": "28/08/1994", "expect": false, "note": "wrong year"}
+{"id": "date-27", "answer_type": "date", "ground_truth": "28/08/1993", "answer": "29/08/1993", "expect": false, "note": "wrong day"}
+{"id": "date-28", "answer_type": "date", "ground_truth": "28/08/1993", "answer": "31/02/1993", "expect": false, "note": "impossible date"}
+{"id": "date-29", "answer_type": "date", "ground_truth": "28/08/1993", "answer": "28/08", "expect": false, "note": "day and month only"}
+{"id": "date-30", "answer_type": "date", "ground_truth": "28/08/1993", "answer": "agosto de 1993", "expect": false, "note": "month and year only"}
+{"id": "date-31", "answer_type": "date", "ground_truth": "28/08/1993", "answer": "28/08/93", "expect": true, "known_gap": true, "note": "two-digit year is read as year 93"}
+{"id": "date-32", "answer_type": "date", "ground_truth": "28/08/1993", "answer": "August 28, 1993", "expect": true, "known_gap": true, "note": "English month name"}
+{"id": "date-33", "answer_type": "date", "ground_truth": "28/08/1993", "answer": "", "expect": false, "note": "empty answer"}
+{"id": "date-34", "answer_type": "date", "ground_truth": "28/08/1993", "answer": null, "expect": false, "note": "missing answer"}
+{"id": "date-35", "answer_type": "date", "ground_truth": "28/08/1993", "answer": "28/13/1993", "expect": false, "note": "impossible month"}
+{"id": "date-36", "answer_type": "date", "ground_truth": "28/08/1993", "answer": "28/08/1893", "expect": false, "note": "wrong year"}
+{"id": "date-37", "answer_type": "date", "ground_truth": "28/08/1993", "answer": "28 de agosto de 1994", "expect": false, "note": "long form, wrong year"}
+{"id": "date-38", "answer_type": "date", "ground_truth": "01/01/2000", "answer": "1/1/1999", "expect": false, "note": "wrong year"}
+{"id": "date-39", "answer_type": "date", "ground_truth": "31/12/1999", "answer": "12/31/1999", "expect": true, "known_gap": true, "note": "month-first ordering is not re-interpreted"}
+{"id": "date-40", "answer_type": "date", "ground_truth": "15/06/1972", "answer": "16/06/1972", "expect": false, "note": "wrong day"}
+{"id": "date-41", "answer_type": "date", "ground_truth": "29/02/2016", "answer": "29/02/2015", "expect": false, "note": "impossible date in a non-leap year"}
+{"id": "date-42", "answer_type": "date", "ground_truth": "07/09/1822", "answer": "7 de setembro de 1823", "expect": false, "note": "wrong year"}
+{"id": "date-43", "answer_type": "date", "ground_truth": "12/10/1991", "answer": "12/11/1991", "expect": false, "note": "wrong month"}
+{"id": "date-44", "answer_type": "date", "ground_truth": "31/12/1999", "answer": "31/12/2000", "expect": false, "note": "wrong year"}
+{"id": "date-45", "answer_type": "date", "ground_truth": "01/05/1943", "answer": "1 de maio de 1944", "expect": false, "note": "wrong year"}
+{"id": "date-46", "answer_type": "date", "ground_truth": "2022-11-15", "answer": "2022-15-11", "expect": false, "note": "impossible month"}
+{"id": "date-47", "answer_type": "date", "ground_truth": "09/03/1500", "answer": "9 de março de 1501", "expect": false, "note": "wrong year"}
+{"id": "date-48", "answer_type": "date", "ground_truth": "20/11/1695", "answer": "20 de novembro de 1696", "expect": false, "note": "wrong year"}
+{"id": "date-49", "answer_type": "date", "ground_truth": "04/07/1776", "answer": "4 de julho de 1775", "expect": false, "note": "wrong year"}
+{"id": "date-50", "answer_type": "date", "ground_truth": "28/08/1993", "answer": "28/08/1993 (data do óbito)", "expect": true, "known_gap": true, "note": "trailing qualifier after the date"}
+{"id": "entity-01", "answer_type": "entity", "ground_truth": "Anchieta", "answer": "anchieta", "expect": true, "note": "case only"}
+{"id": "entity-02", "answer_type": "entity", "ground_truth": "São Paulo", "answer": "Sao Paulo", "expect": true, "note": "diacritics"}
+{"id": "entity-03", "answer_type": "entity", "ground_truth": "Cão Menor", "answer": "Cao Menor", "expect": true, "note": "diacritics"}
+{"id": "entity-04", "answer_type": "entity", "ground_truth": "King's College", "answer": "Kings College", "expect": true, "note": "apostrophe dropped"}
+{"id": "entity-05", "answer_type": "entity", "ground_truth": "BRA-Santos Dumont", "answer": "BRA Santos Dumont", "expect": true, "note": "hyphen folded to a space"}
+{"id": "entity-06", "answer_type": "entity", "ground_truth": "Cão Menor", "answer": "Canis Minor", "expect": true, "answer_aliases": ["Canis Minor"], "note": "declared alias"}
+{"id": "entity-07", "answer_type": "entity", "ground_truth": "São Paulo", "answer": "São Paulo (SP)", "expect": true, "note": "state qualifier in parentheses"}
+{"id": "entity-08", "answer_type": "entity", "ground_truth": "Cão Menor", "answer": "CÃO MENOR", "expect": true, "note": "uppercase"}
+{"id": "entity-09", "answer_type": "entity", "ground_truth": "Anchieta", "answer": "Anchieta.", "expect": true, "note": "trailing period"}
+{"id": "entity-10", "answer_type": "entity", "ground_truth": "Rio Branco", "answer": "  Rio Branco  ", "expect": true, "note": "surrounding whitespace"}
+{"id": "entity-11", "answer_type": "entity", "ground_truth": "Estados Unidos", "answer": "estados unidos", "expect": true, "note": "case only"}
+{"id": "entity-12", "answer_type": "entity", "ground_truth": "Tiradentes", "answer": "Tiradentes", "expect": true, "note": "identity"}
+{"id": "entity-13", "answer_type": "entity", "ground_truth": "Mato Grosso do Sul", "answer": "MATO GROSSO DO SUL", "expect": true, "note": "uppercase"}
+{"id": "entity-14", "answer_type": "entity", "ground_truth": "Vitória", "answer": "Vitoria", "expect": true, "note": "diacritics"}
+{"id": "entity-15", "answer_type": "entity", "ground_truth": "São João del-Rei", "answer": "São João del Rei", "expect": true, "note": "hyphen folded to a space"}
+{"id": "entity-16", "answer_type": "entity", "ground_truth": "Ouro Preto", "answer": "Ouro Preto (MG)", "expect": true, "note": "state qualifier in parentheses"}
+{"id": "entity-17", "answer_type": "entity", "ground_truth": "Nossa Senhora da Glória", "answer": "Nossa Senhora da Gloria", "expect": true, "note": "diacritics"}
+{"id": "entity-18", "answer_type": "entity", "ground_truth": "Alagoas", "answer": "Alagoas.", "expect": true, "note": "trailing period"}
+{"id": "entity-19", "answer_type": "entity", "ground_truth": "Reino Unido", "answer": "United Kingdom", "expect": true, "answer_aliases": ["United Kingdom", "UK"], "note": "declared alias"}
+{"id": "entity-20", "answer_type": "entity", "ground_truth": "IBGE", "answer": "Instituto Brasileiro de Geografia e Estatística", "expect": true, "answer_aliases": ["Instituto Brasileiro de Geografia e Estatística"], "note": "declared long-form alias"}
+{"id": "entity-21", "answer_type": "entity", "ground_truth": "Ceará", "answer": "Ceara", "expect": true, "note": "diacritics"}
+{"id": "entity-22", "answer_type": "entity", "ground_truth": "Pernambuco", "answer": "pernambuco", "expect": true, "note": "case only"}
+{"id": "entity-23", "answer_type": "entity", "ground_truth": "Pernambuco", "answer": "Paraíba", "expect": false, "note": "different state"}
+{"id": "entity-24", "answer_type": "entity", "ground_truth": "São José dos Campos", "answer": "São José dos Pinhais", "expect": false, "note": "different municipality"}
+{"id": "entity-25", "answer_type": "entity", "ground_truth": "Bahia", "answer": "Bahia de Todos os Santos", "expect": false, "note": "bay instead of state"}
+{"id": "entity-26", "answer_type": "entity", "ground_truth": "Anchieta", "answer": "o Anchieta", "expect": false, "note": "leading article: no substring matching"}
+{"id": "entity-27", "answer_type": "entity", "ground_truth": "São Paulo", "answer": "Rio de Janeiro", "expect": false, "note": "different entity"}
+{"id": "entity-28", "answer_type": "entity", "ground_truth": "Anchieta", "answer": "Anchieta do Norte", "expect": false, "note": "extended name"}
+{"id": "entity-29", "answer_type": "entity", "ground_truth": "Cão Menor", "answer": "Canis Major", "expect": false, "answer_aliases": ["Canis Minor"], "note": "alias-like but a different entity"}
+{"id": "entity-30", "answer_type": "entity", "ground_truth": "São Paulo", "answer": "SP", "expect": false, "note": "abbreviation without a declared alias"}
+{"id": "entity-31", "answer_type": "entity", "ground_truth": "Estados Unidos", "answer": "EUA", "expect": false, "note": "abbreviation without a declared alias"}
+{"id": "entity-32", "answer_type": "entity", "ground_truth": "Bahia", "answer": "Salvador", "expect": false, "note": "capital instead of state"}
+{"id": "entity-33", "answer_type": "entity", "ground_truth": "Anchieta", "answer": "", "expect": false, "note": "empty answer"}
+{"id": "entity-34", "answer_type": "entity", "ground_truth": "Anchieta", "answer": null, "expect": false, "note": "missing answer"}
+{"id": "entity-35", "answer_type": "entity", "ground_truth": "Rio de Janeiro", "answer": "Rio de Janeiro - RJ", "expect": true, "known_gap": true, "note": "state suffix after a dash"}
+{"id": "entity-36", "answer_type": "entity", "ground_truth": "Goiás", "answer": "Goias, Brasil", "expect": true, "known_gap": true, "note": "country suffix after a comma"}
+{"id": "entity-37", "answer_type": "entity", "ground_truth": "Mato Grosso", "answer": "Mato Grosso do Sul", "expect": false, "note": "different state"}
+{"id": "entity-38", "answer_type": "entity", "ground_truth": "Pernambuco", "answer": "Pernanbuco", "expect": false, "note": "typo"}
+{"id": "entity-39", "answer_type": "entity", "ground_truth": "Acre", "answer": "Amazonas", "expect": false, "note": "different state"}
+{"id": "entity-40", "answer_type": "entity", "ground_truth": "Cão Menor", "answer": "Cão Maior", "expect": false, "note": "different constellation"}
+{"id": "entity-41", "answer_type": "entity", "ground_truth": "Vitória", "answer": "Victoria", "expect": false, "note": "different name"}
+{"id": "entity-42", "answer_type": "entity", "ground_truth": "Alagoas", "answer": "AL", "expect": false, "note": "abbreviation without a declared alias"}
+{"id": "entity-43", "answer_type": "entity", "ground_truth": "Espírito Santo", "answer": "Espirito Santos", "expect": false, "note": "typo"}
+{"id": "entity-44", "answer_type": "entity", "ground_truth": "Tocantins", "answer": "Tocatins", "expect": false, "note": "typo"}
+{"id": "entity-45", "answer_type": "entity", "ground_truth": "Rondônia", "answer": "Rondonia do Sul", "expect": false, "note": "extended name"}
+{"id": "entity-46", "answer_type": "entity", "ground_truth": "Amapá", "answer": "Macapá", "expect": false, "note": "capital instead of state"}
+{"id": "entity-47", "answer_type": "entity", "ground_truth": "Minas Gerais", "answer": "Minas", "expect": false, "note": "truncated name"}
+{"id": "entity-48", "answer_type": "entity", "ground_truth": "Rio Grande do Sul", "answer": "Rio Grande do Norte", "expect": false, "note": "different state"}
+{"id": "entity-49", "answer_type": "entity", "ground_truth": "Santa Catarina", "answer": "Santa Catarina do Oeste", "expect": false, "note": "extended name"}
+{"id": "entity-50", "answer_type": "entity", "ground_truth": "Anchieta", "answer": "Anchieta, Espírito Santo", "expect": true, "known_gap": true, "note": "state suffix after a comma"}
+{"id": "exact-01", "answer_type": "exact", "ground_truth": "Não sei, só sei que foi assim", "answer": "nao sei, so sei que foi assim", "expect": true, "note": "case and diacritics"}
+{"id": "exact-02", "answer_type": "exact", "ground_truth": "1250 a 850 a.C.", "answer": "1250 a 850 a.c", "expect": true, "note": "case and trailing period"}
+{"id": "exact-03", "answer_type": "exact", "ground_truth": "Área 51", "answer": "Area 51", "expect": true, "note": "diacritics"}
+{"id": "exact-04", "answer_type": "exact", "ground_truth": "São Paulo", "answer": "sao paulo", "expect": true, "note": "case and diacritics"}
+{"id": "exact-05", "answer_type": "exact", "ground_truth": "O Pequeno Príncipe", "answer": "O Pequeno Príncipe", "expect": true, "note": "identity"}
+{"id": "exact-06", "answer_type": "exact", "ground_truth": "Não", "answer": "não.", "expect": true, "note": "trailing period"}
+{"id": "exact-07", "answer_type": "exact", "ground_truth": "Sim", "answer": "Sim\n", "expect": true, "note": "trailing newline"}
+{"id": "exact-08", "answer_type": "exact", "ground_truth": "Cão Menor", "answer": "Cão  Menor", "expect": true, "note": "collapsed whitespace"}
+{"id": "exact-09", "answer_type": "exact", "ground_truth": "O “Pequeno Príncipe”", "answer": "O \"Pequeno Príncipe\"", "expect": true, "note": "curly quotes folded to straight quotes"}
+{"id": "exact-10", "answer_type": "exact", "ground_truth": "Ele disse: ‘não’", "answer": "Ele disse: 'não'", "expect": true, "note": "curly single quotes folded"}
+{"id": "exact-11", "answer_type": "exact", "ground_truth": "Século XIX", "answer": "século xix", "expect": true, "note": "case only"}
+{"id": "exact-12", "answer_type": "exact", "ground_truth": "Não se aplica", "answer": "não se aplica", "expect": true, "note": "case only"}
+{"id": "exact-13", "answer_type": "exact", "ground_truth": "Rio Grande do Norte", "answer": "Rio Grande do Norte", "expect": true, "note": "identity"}
+{"id": "exact-14", "answer_type": "exact", "ground_truth": "Acre", "answer": "acre", "expect": true, "note": "case only"}
+{"id": "exact-15", "answer_type": "exact", "ground_truth": "Nenhum", "answer": "nenhum.", "expect": true, "note": "trailing period"}
+{"id": "exact-16", "answer_type": "exact", "ground_truth": "Brasília", "answer": "brasilia", "expect": true, "note": "case and diacritics"}
+{"id": "exact-17", "answer_type": "exact", "ground_truth": "Águas de Lindóia", "answer": "Aguas de Lindoia", "expect": true, "note": "diacritics"}
+{"id": "exact-18", "answer_type": "exact", "ground_truth": "Cerca de 30%", "answer": "cerca de 30%", "expect": true, "note": "case only"}
+{"id": "exact-19", "answer_type": "exact", "ground_truth": "Não há dados", "answer": "Não há dados.", "expect": true, "note": "trailing period"}
+{"id": "exact-20", "answer_type": "exact", "ground_truth": "Rio Grande do Norte", "answer": "Rio Grande do Sul", "expect": false, "note": "different state"}
+{"id": "exact-21", "answer_type": "exact", "ground_truth": "Acre", "answer": "Amapá", "expect": false, "note": "different state"}
+{"id": "exact-22", "answer_type": "exact", "ground_truth": "Terceiro", "answer": "Quarto", "expect": false, "note": "different ordinal"}
+{"id": "exact-23", "answer_type": "exact", "ground_truth": "América do Sul", "answer": "América do Norte", "expect": false, "note": "different region"}
+{"id": "exact-24", "answer_type": "exact", "ground_truth": "Nenhuma das anteriores", "answer": "Todas as anteriores", "expect": false, "note": "opposite option"}
+{"id": "exact-25", "answer_type": "exact", "ground_truth": "Não informado", "answer": "Não disponível", "expect": false, "note": "different non-answer string"}
+{"id": "exact-26", "answer_type": "exact", "ground_truth": "Não", "answer": "Sim", "expect": false, "note": "different answer"}
+{"id": "exact-27", "answer_type": "exact", "ground_truth": "Não sei", "answer": "Não sei, só sei que foi assim", "expect": false, "note": "no substring matching"}
+{"id": "exact-28", "answer_type": "exact", "ground_truth": "vermelho", "answer": "o vermelho", "expect": false, "note": "leading article"}
+{"id": "exact-29", "answer_type": "exact", "ground_truth": "Área 51", "answer": "Área 52", "expect": false, "note": "different number"}
+{"id": "exact-30", "answer_type": "exact", "ground_truth": "Cão Menor", "answer": "Cão Maior", "expect": false, "note": "different word"}
+{"id": "exact-31", "answer_type": "exact", "ground_truth": "Não", "answer": "", "expect": false, "note": "empty answer"}
+{"id": "exact-32", "answer_type": "exact", "ground_truth": "Não", "answer": null, "expect": false, "note": "missing answer"}
+{"id": "exact-33", "answer_type": "exact", "ground_truth": "Sim", "answer": "sim, provavelmente", "expect": false, "note": "extra words"}
+{"id": "exact-34", "answer_type": "exact", "ground_truth": "EUA", "answer": "E.U.A.", "expect": true, "known_gap": true, "note": "internal punctuation in an acronym"}
+{"id": "exact-35", "answer_type": "exact", "ground_truth": "ONU", "answer": "O.N.U.", "expect": true, "known_gap": true, "note": "internal punctuation in an acronym"}
+{"id": "exact-36", "answer_type": "exact", "ground_truth": "Brasília", "answer": "Brasilia - DF", "expect": true, "known_gap": true, "note": "state suffix"}
+{"id": "exact-37", "answer_type": "exact", "ground_truth": "Nenhum", "answer": "nenhum deles", "expect": false, "note": "extra words"}
+{"id": "exact-38", "answer_type": "exact", "ground_truth": "Século XIX", "answer": "século 19", "expect": true, "known_gap": true, "note": "Roman versus Arabic numeral"}
+{"id": "exact-39", "answer_type": "exact", "ground_truth": "Cerca de 30%", "answer": "30%", "expect": false, "note": "hedge dropped"}
+{"id": "exact-40", "answer_type": "exact", "ground_truth": "Não há dados", "answer": "Não ha dados para este ano", "expect": false, "note": "extra words"}
+{"id": "exact-41", "answer_type": "exact", "ground_truth": "Ilha Grande", "answer": "Ilha Pequena", "expect": false, "note": "different word"}
+{"id": "exact-42", "answer_type": "exact", "ground_truth": "Terceiro", "answer": "Terceira", "expect": false, "note": "gender"}
+{"id": "exact-43", "answer_type": "exact", "ground_truth": "América do Sul", "answer": "América Central", "expect": false, "note": "different region"}
+{"id": "exact-44", "answer_type": "exact", "ground_truth": "Sim", "answer": "Não!", "expect": false, "note": "different answer"}
+{"id": "exact-45", "answer_type": "exact", "ground_truth": "Não informado", "answer": "Não informada", "expect": false, "note": "gender"}
+{"id": "exact-46", "answer_type": "exact", "ground_truth": "O Pequeno Príncipe", "answer": "Pequeno Príncipe", "expect": false, "note": "article dropped"}
+{"id": "exact-47", "answer_type": "exact", "ground_truth": "1250 a 850 a.C.", "answer": "1250-850 a.C.", "expect": true, "known_gap": true, "note": "range separator differs"}
+{"id": "exact-48", "answer_type": "exact", "ground_truth": "Cão Menor", "answer": "Cao Menor (constelação)", "expect": true, "known_gap": true, "note": "trailing qualifier"}
+{"id": "exact-49", "answer_type": "exact", "ground_truth": "Brasília", "answer": "Brazilia", "expect": false, "note": "spelling"}
+{"id": "exact-50", "answer_type": "exact", "ground_truth": "Nenhum", "answer": "Nem um", "expect": false, "note": "word split"}
+{"id": "float-01", "answer_type": "float", "ground_truth": "5.4", "answer": "5.4", "expect": true, "note": "plain decimal"}
+{"id": "float-02", "answer_type": "float", "ground_truth": "5.4", "answer": "5,4", "expect": true, "note": "decimal comma"}
+{"id": "float-03", "answer_type": "float", "ground_truth": "84.79", "answer": "84,79", "expect": true, "note": "decimal comma"}
+{"id": "float-04", "answer_type": "float", "ground_truth": "1500.5", "answer": "1.500,5", "expect": true, "note": "pt-BR grouping plus decimal comma"}
+{"id": "float-05", "answer_type": "float", "ground_truth": "1234.56", "answer": "1,234.56", "expect": true, "note": "English grouping plus decimal point"}
+{"id": "float-06", "answer_type": "float", "ground_truth": "5.4", "answer": "5.4 cm2", "expect": true, "note": "trailing unit text"}
+{"id": "float-07", "answer_type": "float", "ground_truth": "0.0000092", "answer": "9.2e-06", "expect": true, "note": "scientific notation"}
+{"id": "float-08", "answer_type": "float", "ground_truth": "1000000", "answer": "1e6", "expect": true, "note": "scientific notation, integer-valued"}
+{"id": "float-09", "answer_type": "float", "ground_truth": "0.5", "answer": ".5", "expect": true, "note": "leading-dot decimal"}
+{"id": "float-10", "answer_type": "float", "ground_truth": "5.0", "answer": "5", "expect": true, "note": "integer-valued float gold"}
+{"id": "float-11", "answer_type": "float", "ground_truth": "5", "answer": "5.0", "expect": true, "note": "integer-valued float answer"}
+{"id": "float-12", "answer_type": "float", "ground_truth": "-3.75", "answer": "-3.75", "expect": true, "note": "negative"}
+{"id": "float-13", "answer_type": "float", "ground_truth": "26.9", "answer": "26.93", "expect": true, "answer_precision": 0.05, "note": "declared absolute tolerance"}
+{"id": "float-14", "answer_type": "float", "ground_truth": "100", "answer": "101", "expect": true, "answer_rtol": 0.01, "note": "declared relative tolerance"}
+{"id": "float-15", "answer_type": "float", "ground_truth": "0.5", "answer": "1/2", "expect": true, "note": "simple fraction"}
+{"id": "float-16", "answer_type": "float", "ground_truth": "0.75", "answer": "3/4", "expect": true, "note": "simple fraction"}
+{"id": "float-17", "answer_type": "float", "ground_truth": "2.5", "answer": "2.50", "expect": true, "note": "trailing zero"}
+{"id": "float-18", "answer_type": "float", "ground_truth": "1.5", "answer": "1.500", "expect": true, "note": "ambiguous answer, primary reading matches"}
+{"id": "float-19", "answer_type": "float", "ground_truth": "84.795", "answer": "84,795", "expect": true, "note": "ambiguous on both sides, alternate readings match"}
+{"id": "float-20", "answer_type": "float", "ground_truth": "3.14159", "answer": "3,14159", "expect": true, "note": "decimal comma, five digits"}
+{"id": "float-21", "answer_type": "float", "ground_truth": "0.1", "answer": "0,1", "expect": true, "note": "decimal comma"}
+{"id": "float-22", "answer_type": "float", "ground_truth": "5.4", "answer": "5,40", "expect": true, "note": "decimal comma with trailing zero"}
+{"id": "float-23", "answer_type": "float", "ground_truth": "12.0", "answer": "12,00", "expect": true, "note": "decimal comma, integer-valued"}
+{"id": "float-24", "answer_type": "float", "ground_truth": "26.9", "answer": "26.91", "expect": false, "note": "just outside the declared absolute tolerance", "answer_precision": 0.005}
+{"id": "float-25", "answer_type": "float", "ground_truth": "100", "answer": "100.6", "expect": false, "note": "just outside the declared relative tolerance", "answer_rtol": 0.005}
+{"id": "float-26", "answer_type": "float", "ground_truth": "5.4", "answer": "5.3", "expect": false, "note": "last digit changed"}
+{"id": "float-27", "answer_type": "float", "ground_truth": "26.9", "answer": "26.93", "expect": false, "note": "no implicit tolerance"}
+{"id": "float-28", "answer_type": "float", "ground_truth": "100", "answer": "101", "expect": false, "note": "no implicit tolerance"}
+{"id": "float-29", "answer_type": "float", "ground_truth": "5.4", "answer": "-5.4", "expect": false, "note": "sign flip"}
+{"id": "float-30", "answer_type": "float", "ground_truth": "5.4", "answer": "54", "expect": false, "note": "separator dropped"}
+{"id": "float-31", "answer_type": "float", "ground_truth": "5.4", "answer": "5.4 e 9.2", "expect": false, "note": "two numbers"}
+{"id": "float-32", "answer_type": "float", "ground_truth": "3.5", "answer": "3,5,5", "expect": false, "note": "malformed separators"}
+{"id": "float-33", "answer_type": "float", "ground_truth": "2.5", "answer": "duas vezes e meia", "expect": false, "note": "spelled out"}
+{"id": "float-34", "answer_type": "float", "ground_truth": "5.4", "answer": "", "expect": false, "note": "empty answer"}
+{"id": "float-35", "answer_type": "float", "ground_truth": "5.4", "answer": null, "expect": false, "note": "missing answer"}
+{"id": "float-36", "answer_type": "float", "ground_truth": "0.25", "answer": "25", "expect": false, "note": "percent versus decimal"}
+{"id": "float-37", "answer_type": "float", "ground_truth": "1200000", "answer": "1,2 milhão", "expect": true, "known_gap": true, "note": "word multiplier is not expanded"}
+{"id": "float-38", "answer_type": "float", "ground_truth": "1000.0", "answer": "1.000", "expect": true, "known_gap": true, "note": "unambiguous gold, ambiguous answer: the pt-BR reading is ignored"}
+{"id": "float-39", "answer_type": "float", "ground_truth": "7.25", "answer": "7.2", "expect": false, "note": "truncated"}
+{"id": "float-40", "answer_type": "float", "ground_truth": "0.05", "answer": "0.005", "expect": false, "note": "order of magnitude"}
+{"id": "float-41", "answer_type": "float", "ground_truth": "9.81", "answer": "9,8", "expect": false, "note": "truncated"}
+{"id": "float-42", "answer_type": "float", "ground_truth": "1.5", "answer": "1.500.000", "expect": false, "note": "grouped token is not a float"}
+{"id": "float-43", "answer_type": "float", "ground_truth": "12.5", "answer": "1.25", "expect": false, "note": "separator shifted"}
+{"id": "float-44", "answer_type": "float", "ground_truth": "5.4", "answer": "6", "expect": false, "note": "wrong value"}
+{"id": "float-45", "answer_type": "float", "ground_truth": "0.5", "answer": "5", "expect": false, "note": "order of magnitude"}
+{"id": "float-46", "answer_type": "float", "ground_truth": "1e-3", "answer": "1e-4", "expect": false, "note": "exponent changed"}
+{"id": "float-47", "answer_type": "float", "ground_truth": "2.0", "answer": "2,5", "expect": false, "note": "different value"}
+{"id": "float-48", "answer_type": "float", "ground_truth": "45.9", "answer": "46", "expect": false, "note": "rounded without tolerance"}
+{"id": "float-49", "answer_type": "float", "ground_truth": "5.4", "answer": "5,4 cm2 e 3,2", "expect": false, "note": "two numbers with units"}
+{"id": "float-50", "answer_type": "float", "ground_truth": "0.75", "answer": "75", "expect": false, "note": "order of magnitude"}
+{"id": "integer-01", "answer_type": "integer", "ground_truth": "50068", "answer": "50068", "expect": true, "note": "plain integer"}
+{"id": "integer-02", "answer_type": "integer", "ground_truth": "50068", "answer": "50.068", "expect": true, "note": "pt-BR dot thousands separator"}
+{"id": "integer-03", "answer_type": "integer", "ground_truth": "50.068", "answer": "50068", "expect": true, "note": "gold carries the pt-BR separator"}
+{"id": "integer-04", "answer_type": "integer", "ground_truth": "1234567", "answer": "1.234.567", "expect": true, "note": "multi-group thousands"}
+{"id": "integer-05", "answer_type": "integer", "ground_truth": "29", "answer": "29 anos", "expect": true, "note": "trailing unit text"}
+{"id": "integer-06", "answer_type": "integer", "ground_truth": "425", "answer": "CDXXV", "expect": true, "note": "Roman numeral answer"}
+{"id": "integer-07", "answer_type": "integer", "ground_truth": "CDXXV", "answer": "425", "expect": true, "note": "Roman numeral gold"}
+{"id": "integer-08", "answer_type": "integer", "ground_truth": "42", "answer": "42.0", "expect": true, "note": "integer-valued float"}
+{"id": "integer-09", "answer_type": "integer", "ground_truth": "2022", "answer": " 2022 ", "expect": true, "note": "surrounding whitespace"}
+{"id": "integer-10", "answer_type": "integer", "ground_truth": "-37", "answer": "-37", "expect": true, "note": "negative answer"}
+{"id": "integer-11", "answer_type": "integer", "ground_truth": "2000", "answer": "2.000", "expect": true, "note": "grouped thousands against a plain gold"}
+{"id": "integer-12", "answer_type": "integer", "ground_truth": "25000", "answer": "25,000", "expect": true, "note": "comma thousands separator"}
+{"id": "integer-13", "answer_type": "integer", "ground_truth": "2022", "answer": "2022.", "expect": true, "note": "trailing period"}
+{"id": "integer-14", "answer_type": "integer", "ground_truth": "1234", "answer": "R$ 1.234", "expect": true, "note": "currency prefix plus grouping"}
+{"id": "integer-15", "answer_type": "integer", "ground_truth": "42", "answer": "42%", "expect": true, "note": "percent sign"}
+{"id": "integer-16", "answer_type": "integer", "ground_truth": "9007199254740993", "answer": "9007199254740993", "expect": true, "note": "beyond 2**53, no float rounding"}
+{"id": "integer-17", "answer_type": "integer", "ground_truth": "78838", "answer": "78.838 habitantes", "expect": true, "note": "grouped value inside unit text"}
+{"id": "integer-18", "answer_type": "integer", "ground_truth": "1998", "answer": "1998 (ano de referência)", "expect": true, "note": "single number with a parenthetical qualifier"}
+{"id": "integer-19", "answer_type": "integer", "ground_truth": "0", "answer": "0", "expect": true, "note": "zero"}
+{"id": "integer-20", "answer_type": "integer", "ground_truth": "1000000", "answer": "1.000.000", "expect": true, "note": "millions, grouped"}
+{"id": "integer-21", "answer_type": "integer", "ground_truth": "12", "answer": "12,0", "expect": true, "note": "decimal comma, integer-valued"}
+{"id": "integer-22", "answer_type": "integer", "ground_truth": "42", "answer": 42, "expect": true, "note": "answer arrives as a JSON number"}
+{"id": "integer-23", "answer_type": "integer", "ground_truth": "118", "answer": 118.0, "expect": true, "note": "answer arrives as a JSON float"}
+{"id": "integer-24", "answer_type": "integer", "ground_truth": "29", "answer": "cerca de 29", "expect": true, "note": "wordy hedge before the number"}
+{"id": "integer-25", "answer_type": "integer", "ground_truth": "1000000", "answer": "1.000.00", "expect": false, "note": "malformed thousands grouping"}
+{"id": "integer-26", "answer_type": "integer", "ground_truth": "1234", "answer": "1235", "expect": false, "note": "off by one"}
+{"id": "integer-27", "answer_type": "integer", "ground_truth": "29", "answer": "15", "expect": false, "note": "wrong value"}
+{"id": "integer-28", "answer_type": "integer", "ground_truth": "42", "answer": "42,5", "expect": false, "note": "decimal comma, not an integer"}
+{"id": "integer-29", "answer_type": "integer", "ground_truth": "1234", "answer": "12,34", "expect": false, "note": "misplaced separator"}
+{"id": "integer-30", "answer_type": "integer", "ground_truth": "42", "answer": "", "expect": false, "note": "empty answer"}
+{"id": "integer-31", "answer_type": "integer", "ground_truth": "42", "answer": "quarenta e dois", "expect": false, "note": "spelled out"}
+{"id": "integer-32", "answer_type": "integer", "ground_truth": "29", "answer": "29 e 30", "expect": false, "note": "two numbers"}
+{"id": "integer-33", "answer_type": "integer", "ground_truth": "5", "answer": "15", "expect": false, "note": "no substring containment"}
+{"id": "integer-34", "answer_type": "integer", "ground_truth": "42", "answer": "42 (Censo 2022)", "expect": false, "note": "number plus a year: refused rather than guessed"}
+{"id": "integer-35", "answer_type": "integer", "ground_truth": "42", "answer": "4.2", "expect": false, "note": "decimal point"}
+{"id": "integer-36", "answer_type": "integer", "ground_truth": "42", "answer": null, "expect": false, "note": "missing answer"}
+{"id": "integer-37", "answer_type": "integer", "ground_truth": "425", "answer": "CDXW", "expect": false, "note": "invalid Roman numeral"}
+{"id": "integer-38", "answer_type": "integer", "ground_truth": "425", "answer": "CDXXIV", "expect": false, "note": "Roman numeral off by one (424)"}
+{"id": "integer-39", "answer_type": "integer", "ground_truth": "-37", "answer": "37", "expect": false, "note": "lost sign"}
+{"id": "integer-40", "answer_type": "integer", "ground_truth": "37", "answer": "-37", "expect": false, "note": "spurious sign"}
+{"id": "integer-41", "answer_type": "integer", "ground_truth": "1500", "answer": "1.500,5", "expect": false, "note": "non-integer using both separators"}
+{"id": "integer-42", "answer_type": "integer", "ground_truth": "42", "answer": "1/2", "expect": false, "note": "fraction"}
+{"id": "integer-43", "answer_type": "integer", "ground_truth": "0", "answer": "zero", "expect": false, "note": "spelled-out zero"}
+{"id": "integer-44", "answer_type": "integer", "ground_truth": "84", "answer": "84.79", "expect": false, "note": "two decimal digits"}
+{"id": "integer-45", "answer_type": "integer", "ground_truth": "7", "answer": "7.5", "expect": false, "note": "decimal"}
+{"id": "integer-46", "answer_type": "integer", "ground_truth": "100", "answer": "100,000", "expect": false, "note": "English thousands reading of a comma"}
+{"id": "integer-47", "answer_type": "integer", "ground_truth": "500", "answer": "500 mil", "expect": false, "known_gap": true, "note": "word multiplier: 500 mil is 500000, but 500 is accepted"}
+{"id": "integer-48", "answer_type": "integer", "ground_truth": "-37", "answer": "−37", "expect": true, "known_gap": true, "note": "Unicode minus sign (U+2212) is not parsed"}
+{"id": "integer-49", "answer_type": "integer", "ground_truth": "42", "answer": "42,42,42", "expect": false, "note": "malformed separators"}
+{"id": "integer-50", "answer_type": "integer", "ground_truth": "2022", "answer": "2022-2023", "expect": false, "note": "range"}
+{"id": "list-01", "answer_type": "list", "ground_truth": "A, B, C", "answer": "A, B, C", "expect": true, "note": "identity"}
+{"id": "list-02", "answer_type": "list", "ground_truth": "A, B, C", "answer": "A, B e C", "expect": true, "note": "conjunction instead of a serial comma"}
+{"id": "list-03", "answer_type": "list", "ground_truth": "A, B e C", "answer": "A, B, C", "expect": true, "note": "conjunction in the gold"}
+{"id": "list-04", "answer_type": "list", "ground_truth": "A; B; C", "answer": "A, B, C", "expect": true, "note": "semicolon gold, comma answer"}
+{"id": "list-05", "answer_type": "list", "ground_truth": "A, B, C", "answer": "C, A, B", "expect": true, "answer_ordered": false, "note": "unordered answer"}
+{"id": "list-06", "answer_type": "list", "ground_truth": "A; B; C", "answer": "C; B; A", "expect": true, "answer_ordered": false, "note": "unordered answer"}
+{"id": "list-07", "answer_type": "list", "ground_truth": "Pará, Amazonas", "answer": "Amazonas e Pará", "expect": true, "answer_ordered": false, "note": "unordered with a conjunction"}
+{"id": "list-08", "answer_type": "list", "ground_truth": "A, B, A", "answer": "A, A, B", "expect": true, "answer_ordered": false, "note": "duplicate items, unordered"}
+{"id": "list-09", "answer_type": "list", "ground_truth": "A, B, C", "answer": "A, B, C.", "expect": true, "note": "trailing period"}
+{"id": "list-10", "answer_type": "list", "ground_truth": "Belo Horizonte; Rio de Janeiro", "answer": "Belo Horizonte; Rio de Janeiro", "expect": true, "note": "semicolons protect nothing here, but stay literal"}
+{"id": "list-11", "answer_type": "list", "ground_truth": "A, B", "answer": "B, A", "expect": true, "answer_ordered": false, "note": "unordered answer"}
+{"id": "list-12", "answer_type": "list", "ground_truth": "São Paulo, Rio de Janeiro, Minas Gerais", "answer": "São Paulo, Rio de Janeiro, Minas Gerais", "expect": true, "note": "identity"}
+{"id": "list-13", "answer_type": "list", "ground_truth": "Anchieta, Guarapari", "answer": "anchieta, guarapari", "expect": true, "note": "case only"}
+{"id": "list-14", "answer_type": "list", "ground_truth": "A, B, C", "answer": "A,B,C", "expect": true, "note": "no spaces after the commas"}
+{"id": "list-15", "answer_type": "list", "ground_truth": "1, 2, 3", "answer": "1, 2, 3", "expect": true, "note": "numeric items"}
+{"id": "list-16", "answer_type": "list", "ground_truth": "Primeiro, Segundo", "answer": "primeiro, segundo", "expect": true, "note": "case only"}
+{"id": "list-17", "answer_type": "list", "ground_truth": "A e B", "answer": "A e B", "expect": true, "note": "conjunction-only list"}
+{"id": "list-18", "answer_type": "list", "ground_truth": "A, B, C, D", "answer": "A, B, C, D", "expect": true, "note": "four items"}
+{"id": "list-19", "answer_type": "list", "ground_truth": "A; B", "answer": "A, B", "expect": true, "note": "separator changed"}
+{"id": "list-20", "answer_type": "list", "ground_truth": "X; Y; Z", "answer": "Z, Y, X", "expect": true, "answer_ordered": false, "note": "unordered answer"}
+{"id": "list-21", "answer_type": "list", "ground_truth": "Belo Horizonte, MG; Vitória, ES", "answer": "Belo Horizonte, MG; Vitória, ES", "expect": true, "note": "commas protected by semicolons"}
+{"id": "list-22", "answer_type": "list", "ground_truth": "A, B, C", "answer": "A, B, C, A", "expect": false, "note": "item repeated"}
+{"id": "list-23", "answer_type": "list", "ground_truth": "1, 2, 3", "answer": "1; 2; 4", "expect": false, "note": "wrong item"}
+{"id": "list-24", "answer_type": "list", "ground_truth": "Anchieta, Guarapari", "answer": "Guarapari, Anchieta", "expect": false, "note": "ordered list reordered"}
+{"id": "list-25", "answer_type": "list", "ground_truth": "A, B, C", "answer": "A e B, C e D", "expect": false, "note": "items merged and extended"}
+{"id": "list-26", "answer_type": "list", "ground_truth": "A, B, C", "answer": "C, B, A", "expect": false, "note": "ordered list reordered"}
+{"id": "list-27", "answer_type": "list", "ground_truth": "A, B, C", "answer": "A, B", "expect": false, "note": "missing item"}
+{"id": "list-28", "answer_type": "list", "ground_truth": "A, B", "answer": "A, B, C", "expect": false, "note": "extra item"}
+{"id": "list-29", "answer_type": "list", "ground_truth": "A, B, C", "answer": "A, C, B", "expect": false, "note": "ordered list reordered"}
+{"id": "list-30", "answer_type": "list", "ground_truth": "A, B, C", "answer": "A, B, D", "expect": false, "note": "wrong item"}
+{"id": "list-31", "answer_type": "list", "ground_truth": "A, B, A", "answer": "A, B, B", "expect": false, "answer_ordered": false, "note": "duplicate counts differ"}
+{"id": "list-32", "answer_type": "list", "ground_truth": "A, B", "answer": "", "expect": false, "note": "empty answer"}
+{"id": "list-33", "answer_type": "list", "ground_truth": "A, B", "answer": null, "expect": false, "note": "missing answer"}
+{"id": "list-34", "answer_type": "list", "ground_truth": "A, B, C", "answer": "A; B; C; D", "expect": false, "note": "extra item"}
+{"id": "list-35", "answer_type": "list", "ground_truth": "A, B", "answer": "A, BB", "expect": false, "note": "item extended"}
+{"id": "list-36", "answer_type": "list", "ground_truth": "A, B", "answer": "A", "expect": false, "answer_ordered": false, "note": "missing item"}
+{"id": "list-37", "answer_type": "list", "ground_truth": "1, 2, 3", "answer": "1, 2, 3, 4", "expect": false, "note": "extra item"}
+{"id": "list-38", "answer_type": "list", "ground_truth": "São Paulo; Rio de Janeiro", "answer": "São Paulo - Rio de Janeiro", "expect": true, "known_gap": true, "note": "dash used as a separator"}
+{"id": "list-39", "answer_type": "list", "ground_truth": "A, B", "answer": "A e B e C", "expect": false, "note": "extra item"}
+{"id": "list-40", "answer_type": "list", "ground_truth": "A, B, C", "answer": "- A\n- B\n- C", "expect": true, "known_gap": true, "note": "bullet list"}
+{"id": "list-41", "answer_type": "list", "ground_truth": "A, B, C", "answer": "1. A, 2. B, 3. C", "expect": true, "known_gap": true, "note": "numbered list"}
+{"id": "list-42", "answer_type": "list", "ground_truth": "Belo Horizonte; Rio de Janeiro", "answer": "Belo Horizonte, MG; Rio de Janeiro, RJ", "expect": true, "known_gap": true, "note": "per-item state qualifiers"}
+{"id": "list-43", "answer_type": "list", "ground_truth": "Primeiro, Segundo", "answer": "Segundo, Primeiro", "expect": false, "note": "ordered list reordered"}
+{"id": "list-44", "answer_type": "list", "ground_truth": "Ceará, Bahia", "answer": "Ceara, Bahia, Pará", "expect": false, "note": "extra item"}
+{"id": "list-45", "answer_type": "list", "ground_truth": "A, B", "answer": "A B", "expect": false, "note": "no delimiter"}
+{"id": "list-46", "answer_type": "list", "ground_truth": "1, 2, 3", "answer": "3, 2, 1", "expect": false, "note": "ordered list reordered"}
+{"id": "list-47", "answer_type": "list", "ground_truth": "A; B", "answer": "A; B; C", "expect": false, "note": "extra item"}
+{"id": "list-48", "answer_type": "list", "ground_truth": "A, B, C", "answer": "A, C", "expect": false, "note": "missing item"}
+{"id": "list-49", "answer_type": "list", "ground_truth": "A, B", "answer": "a, b, c, d", "expect": false, "note": "extra items"}
+{"id": "list-50", "answer_type": "list", "ground_truth": "X, Y", "answer": "X, Z", "expect": false, "note": "wrong item"}
+{"id": "quantity-01", "answer_type": "quantity", "ground_truth": "12 cm²", "answer": "12 cm2", "expect": true, "note": "superscript unit"}
+{"id": "quantity-02", "answer_type": "quantity", "ground_truth": "84.79 hab/km²", "answer": "84,79 hab/km2", "expect": true, "note": "decimal comma plus compound unit"}
+{"id": "quantity-03", "answer_type": "quantity", "ground_truth": "1.234,56 m", "answer": "1234.56 m", "expect": true, "note": "value formatting only"}
+{"id": "quantity-04", "answer_type": "quantity", "ground_truth": "1234.56 m", "answer": "1,234.56 m", "expect": true, "note": "English grouping"}
+{"id": "quantity-05", "answer_type": "quantity", "ground_truth": "12", "answer": "12 cm²", "expect": true, "answer_units": ["cm2"], "note": "unit-free gold accepts a declared unit"}
+{"id": "quantity-06", "answer_type": "quantity", "ground_truth": "0.012 cm²", "answer": "0,012 cm²", "expect": true, "note": "decimal comma"}
+{"id": "quantity-07", "answer_type": "quantity", "ground_truth": "5.4 km", "answer": "5.4km", "expect": true, "note": "no space before the unit"}
+{"id": "quantity-08", "answer_type": "quantity", "ground_truth": "1500 hab", "answer": "1.500 hab", "expect": true, "note": "grouped thousands"}
+{"id": "quantity-09", "answer_type": "quantity", "ground_truth": "1500 hab", "answer": "1.500 habitantes", "expect": true, "answer_units": ["habitantes"], "note": "declared alternative unit"}
+{"id": "quantity-10", "answer_type": "quantity", "ground_truth": "12.02 cm²", "answer": "12 cm²", "expect": true, "answer_precision": 0.05, "note": "declared absolute tolerance"}
+{"id": "quantity-11", "answer_type": "quantity", "ground_truth": "84.79", "answer": "84,79 hab/km²", "expect": true, "answer_units": ["hab/km2"], "note": "unit-free gold accepts a declared unit"}
+{"id": "quantity-12", "answer_type": "quantity", "ground_truth": "78.838 espectadores", "answer": "78.838 espectadores", "expect": true, "answer_units": ["espectadores"], "note": "grouped thousands with a word unit"}
+{"id": "quantity-13", "answer_type": "quantity", "ground_truth": "9.8 m/s²", "answer": "9,8 m/s2", "expect": true, "note": "compound unit with a superscript"}
+{"id": "quantity-14", "answer_type": "quantity", "ground_truth": "100 km/h", "answer": "100 km/h", "expect": true, "note": "identity"}
+{"id": "quantity-15", "answer_type": "quantity", "ground_truth": "30 °C", "answer": "30°C", "expect": true, "note": "degree sign without a space"}
+{"id": "quantity-16", "answer_type": "quantity", "ground_truth": "2.5 kg", "answer": "2,5 kg", "expect": true, "note": "decimal comma"}
+{"id": "quantity-17", "answer_type": "quantity", "ground_truth": "1234 m", "answer": "1.234 m", "expect": true, "note": "grouped thousands"}
+{"id": "quantity-18", "answer_type": "quantity", "ground_truth": "500 m", "answer": "500 metros", "expect": true, "answer_units": ["metros"], "note": "declared spelled-out unit"}
+{"id": "quantity-19", "answer_type": "quantity", "ground_truth": "0.5 l", "answer": "0,5 L", "expect": true, "answer_units": ["L"], "note": "declared alternative spelling"}
+{"id": "quantity-20", "answer_type": "quantity", "ground_truth": "12 cm²", "answer": "12 cm² (área)", "expect": true, "note": "parenthetical qualifier after the unit"}
+{"id": "quantity-21", "answer_type": "quantity", "ground_truth": "1500 hab/km²", "answer": "1.500 hab/km² em 2022", "expect": true, "note": "trailing qualifier after the unit"}
+{"id": "quantity-22", "answer_type": "quantity", "ground_truth": "3.5 mm", "answer": "3,5 mm", "expect": true, "note": "decimal comma"}
+{"id": "quantity-23", "answer_type": "quantity", "ground_truth": "3.5 mm", "answer": "3.5 mm2", "expect": false, "note": "exponent added to the unit"}
+{"id": "quantity-24", "answer_type": "quantity", "ground_truth": "5.4 m", "answer": "5.4 s", "expect": false, "note": "different unit"}
+{"id": "quantity-25", "answer_type": "quantity", "ground_truth": "60 kg", "answer": "60 kg/m²", "expect": false, "note": "unit extended"}
+{"id": "quantity-26", "answer_type": "quantity", "ground_truth": "12 cm²", "answer": "12", "expect": false, "note": "unit omitted"}
+{"id": "quantity-27", "answer_type": "quantity", "ground_truth": "12 cm²", "answer": "12 cm", "expect": false, "note": "different unit"}
+{"id": "quantity-28", "answer_type": "quantity", "ground_truth": "12 cm²", "answer": "12.1 cm²", "expect": false, "note": "value off by 0.1"}
+{"id": "quantity-29", "answer_type": "quantity", "ground_truth": "12 cm²", "answer": "12 CM2", "expect": true, "known_gap": true, "note": "unit comparison is case-sensitive"}
+{"id": "quantity-30", "answer_type": "quantity", "ground_truth": "12 cm²", "answer": "12 cm³", "expect": false, "note": "different unit"}
+{"id": "quantity-31", "answer_type": "quantity", "ground_truth": "84.79 hab/km²", "answer": "84,78 hab/km²", "expect": false, "note": "value off by 0.01"}
+{"id": "quantity-32", "answer_type": "quantity", "ground_truth": "1200000 habitantes", "answer": "1,2 milhão de habitantes", "expect": true, "known_gap": true, "note": "word multiplier is not expanded"}
+{"id": "quantity-33", "answer_type": "quantity", "ground_truth": "1500 hab", "answer": "1500 hab.", "expect": true, "known_gap": true, "note": "trailing period on the unit abbreviation"}
+{"id": "quantity-34", "answer_type": "quantity", "ground_truth": "5.4 m", "answer": "5.4", "expect": false, "note": "unit omitted"}
+{"id": "quantity-35", "answer_type": "quantity", "ground_truth": "5.4", "answer": "5.4 m", "expect": false, "answer_units": ["kg"], "note": "undeclared unit"}
+{"id": "quantity-36", "answer_type": "quantity", "ground_truth": "100 km/h", "answer": "100 kmh", "expect": false, "note": "unit mangled"}
+{"id": "quantity-37", "answer_type": "quantity", "ground_truth": "30 °C", "answer": "30 C", "expect": false, "note": "degree sign lost"}
+{"id": "quantity-38", "answer_type": "quantity", "ground_truth": "2.5 kg", "answer": "2.5 g", "expect": false, "note": "different order of magnitude"}
+{"id": "quantity-39", "answer_type": "quantity", "ground_truth": "500 m", "answer": "500 mil m", "expect": false, "note": "gold value repeated with a multiplier"}
+{"id": "quantity-40", "answer_type": "quantity", "ground_truth": "60 kg", "answer": "60 kg e 70 kg", "expect": false, "note": "two quantities"}
+{"id": "quantity-41", "answer_type": "quantity", "ground_truth": "9.8 m/s²", "answer": "9.8 m/s", "expect": false, "note": "exponent lost"}
+{"id": "quantity-42", "answer_type": "quantity", "ground_truth": "3.5 mm", "answer": "3,5 cm", "expect": false, "note": "different unit"}
+{"id": "quantity-43", "answer_type": "quantity", "ground_truth": "20 m²", "answer": "20m", "expect": false, "note": "unit exponent lost"}
+{"id": "quantity-44", "answer_type": "quantity", "ground_truth": "12 cm²", "answer": "13 cm²", "expect": false, "note": "value off by one"}
+{"id": "quantity-45", "answer_type": "quantity", "ground_truth": "0.5 l", "answer": "0.5", "expect": false, "note": "unit omitted"}
+{"id": "quantity-46", "answer_type": "quantity", "ground_truth": "5 kW", "answer": "5 W", "expect": false, "note": "unit symbol changed"}
+{"id": "quantity-47", "answer_type": "quantity", "ground_truth": "1500 m", "answer": "1500 km", "expect": false, "note": "unit symbol changed"}
+{"id": "quantity-48", "answer_type": "quantity", "ground_truth": "12 cm²", "answer": "", "expect": false, "note": "empty answer"}
+{"id": "quantity-49", "answer_type": "quantity", "ground_truth": "12 cm²", "answer": null, "expect": false, "note": "missing answer"}
+{"id": "quantity-50", "answer_type": "quantity", "ground_truth": "10 m", "answer": "10 metros", "expect": false, "answer_units": ["cm"], "note": "undeclared unit synonym"}

@@ -1,0 +1,43 @@
+repos:
+  # Python linting and formatting (replaces flake8, isort, black)
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.16.2
+    hooks:
+      - id: ruff
+        args: [--fix]
+      - id: ruff-format
+
+  # General-purpose checks
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: check-yaml
+      - id: check-json
+      - id: check-toml
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: [--maxkb=15000]
+      - id: detect-private-key
+      - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]
+      - id: end-of-file-fixer
+      - id: check-ast
+      - id: check-executables-have-shebangs
+      - id: check-shebang-scripts-are-executable
+
+  # Strip notebook outputs before committing
+  - repo: https://github.com/kynan/nbstripout
+    rev: 0.8.1
+    hooks:
+      - id: nbstripout
+        args: [--keep-output]
+
+  # Drop LaTeX build artifacts from the paper folder (sources are versioned, outputs are not)
+  - repo: local
+    hooks:
+      - id: clean-latex-artifacts
+        name: clean LaTeX build artifacts (docs/manuscript)
+        entry: bash -c 'rm -f docs/manuscript/*.aux docs/manuscript/*.bbl docs/manuscript/*.blg docs/manuscript/*.fdb_latexmk docs/manuscript/*.fls docs/manuscript/*.log docs/manuscript/*.out docs/manuscript/*.synctex.gz docs/manuscript/*.toc docs/manuscript/*.lof docs/manuscript/*.lot docs/manuscript/*.xdv docs/manuscript/*.bcf docs/manuscript/*.run.xml'
+        language: system
+        files: ^docs/manuscript/.*\.(tex|bib|sty|bst|cls)$
+        pass_filenames: false

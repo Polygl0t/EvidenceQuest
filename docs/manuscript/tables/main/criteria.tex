@@ -1,0 +1,32 @@
+% Table 1: how representative benchmarks relate to the four criteria.
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Benchmark} & \textbf{CI} & \textbf{EV} & \textbf{GR} & \textbf{ER} \\
+\midrule
+GAIA \citep{mialon2024gaia}                       & \no     & \yes    & \no     & \no \\
+GAIA-v2-LILT \citep{kim2026gaia}                  & \no     & \yes    & \no     & \no \\
+BrowseComp \citep{wei2025browsecomp}              & \yes    & \no     & \no     & \no \\
+BrowseComp-ZH \citep{zhou2025browsecompzh}        & \yes    & \no     & \no     & \no \\
+MARCA \citep{almeida2026marca}                    & \no     & \no     & \no     & \no \\
+LiveNewsBench \citep{zhang2026livenewsbench}      & \partly & \no     & \no     & \no \\
+K-BrowseComp \citep{lee2026kbrowsecomp}           & \no     & \no     & \no     & \no \\
+HyperBrowseComp \citep{aji2026hyperbrowsecomp}    & \partly & \no     & \no     & \no \\
+EvoBrowseComp \citep{wang2026evobrowsecomp}       & \na     & \no     & \na     & \no \\
+SealQA \citep{pham2026sealqa}                     & \no     & \no     & \no     & \no \\
+InfoDeepSeek \citep{xi2025infodeepseek}           & \na     & \no     & \na     & \no \\
+WideSearch \citep{wong2026widesearch}             & \no     & \partly & \no     & \no \\
+Mind2Web~2 \citep{gou2025mind2web2}               & \na     & \no     & \no     & \no \\
+DeepResearch Bench \citep{du2026deepresearchbench}& \no     & \no     & \partly & \no \\
+DeepResearch Bench II \citep{li2026deepresearchbench2} & \na & \no    & \no     & \no \\
+CompareDR \citep{wu2026comparedr}                 & \na     & \no     & \partly & \no \\
+\midrule
+\textbf{\evidencequest (ours)}                    & \yes    & \yes    & \yes    & \yes \\
+\bottomrule
+\end{tabular}
+\caption{Representative agent benchmarks against our four criteria: capability isolation (\textbf{CI}: tool dependence is \emph{measured} with a closed-book condition), evaluation verifiability (\textbf{EV}: outcomes are decided deterministically, without an LLM judge), grader reliability (\textbf{GR}: false-accept and false-reject rates of the scoring mechanism are reported), and environmental reproducibility (\textbf{ER}: the evaluation environment is frozen). \yes~addressed, \partly~partially addressed, \no~not addressed, \na~not assessed. The marks reflect our reading of each paper; Appendix~\ref{app:related} gives the justification per benchmark.}
+\label{tab:criteria}
+\end{table}

@@ -1,0 +1,45 @@
+% Table 2: main leaderboard (pass@3, local environment).
+\begin{table}[t]
+\centering
+\footnotesize\renewcommand{\arraystretch}{0.97}
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+\textbf{Model} & & \textbf{Acc.} & \textbf{P@3} & \textbf{P\textsuperscript{$\wedge$}3} & \textbf{CB} \\
+\midrule
+DeepSeek-V4.1-Flash      & A & 99.2 & 100.0 & 97.5 & 0.8 \\
+Qwen3.8-27B              & O & 99.2 &  99.2 & 99.2 & 0.0 \\
+GLM-5.3-Flash            & A & 97.2 & 100.0 & 92.5 & -- \\
+GPT-6-Luna               & A & 94.7 & 100.0 & 85.0 & 12.5 \\
+Qwen3.6-35B-A3B          & O & 94.2 &  94.2 & 94.2 & 0.0 \\
+\midrule
+Mistral-Small-1126       & A & 81.4 &  90.8 & 68.3 & 0.0 \\
+Qwen3.5-4B               & O & 78.3 &  78.3 & 78.3 & 0.0 \\
+Tucano3-35B-A3B-Think    & O & 76.7 &  77.5 & 75.8 & -- \\
+S5-Nano                  & O & 75.0 &  76.7 & 74.2 & -- \\
+Tucano3-35B-A3B-Instruct & O & 67.5 &  68.3 & 66.7 & -- \\
+\midrule
+GPT-5.4-Nano             & A & 53.6 &  86.7 & 22.5 & 0.0 \\
+LFM2.5-24B-A2B           & O & 48.6 &  49.2 & 48.3 & 0.0 \\
+\midrule
+Tucano3-4B-Instruct      & O & 34.4 &  45.0 & 24.2 & -- \\
+Qwen3-4B                 & O & 33.6 &  38.3 & 28.3 & 0.0 \\
+\midrule
+Tucano3-4B-Think         & O & 21.1 &  30.8 & 11.7 & -- \\
+Qwen3.5-2B               & O & 17.5 &  17.5 & 17.5 & -- \\
+lumi-4B                  & O & 15.8 &  15.8 & 15.8 & -- \\
+Qwen3-1.7B               & O & 12.5 &  18.3 &  8.3 & -- \\
+\midrule
+Tucano3-1.5B-Instruct    & O &  5.3 &   8.3 &  2.5 & -- \\
+Qwen3.5-0.8B             & O &  5.0 &   5.0 &  5.0 & -- \\
+Tucano3-1.5B-Think       & O &  3.6 &   7.5 &  0.8 & -- \\
+AMALIA-9B-0626-DPO       & O &  1.7 &   3.3 &  0.0 & -- \\
+Tucano3-0.5B-Instruct    & O &  0.8 &   1.7 &  0.0 & -- \\
+Qwen3-0.6B               & O &  0.3 &   0.8 &  0.0 & -- \\
+Tucano3-0.5B-Think       & O &  0.0 &   0.0 &  0.0 & -- \\
+Gemma-3-Gaia-PT-BR-4B    & O &  0.0 &   0.0 &  0.0 & -- \\
+\bottomrule
+\end{tabular}
+\caption{Main results in the local environment (120 tasks $\times$ 3 attempts; all values in \%). \textbf{Acc.}: answer accuracy, the mean per-task success rate. \textbf{P@3}: solved in at least one attempt. \textbf{P\textsuperscript{$\wedge$}3}: solved in all three. \textbf{CB}: closed-book accuracy of the same model (``--'': not run). A: API model; O: open-weight model served with vLLM. Rules separate the six tiers found by a paired task bootstrap.}
+\label{tab:leaderboard}
+\end{table}

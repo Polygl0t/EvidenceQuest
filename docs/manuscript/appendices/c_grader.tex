@@ -1,0 +1,111 @@
+\section{The Grader and Its Validation}
+\label{app:grader}
+
+\subsection{Answer Types}
+
+The grader implements seven answer types (Table~\ref{tab:answertypes}). A type is declared per task or inferred from the gold answer. Conventions follow pt-BR usage and are deliberately not language-neutral: for integers a dot is a thousands separator (\texttt{5.000} is 5000), whereas for floats a dot is the decimal mark; a decimal comma is always understood; tokens with a single separator and a three-digit tail (\texttt{84,795}) are ambiguous and match under either reading. An answer that carries more than one independent number is rejected, which is why prompts ask for the number alone.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabular}{@{}lp{5.7cm}@{}}
+\toprule
+\textbf{Type} & \textbf{What the grader accepts} \\
+\midrule
+\texttt{integer} & exact integer; thousands separators, Roman numerals and a single number inside unit text \\
+\texttt{float} & numeric match under an explicit absolute or relative tolerance (exact if none); decimal comma, scientific notation, simple fractions \\
+\texttt{quantity} & numeric match plus a listed unit; no unit conversion \\
+\texttt{entity} & equality after folding case and accents, declared aliases, a trailing parenthetical \\
+\texttt{date} & a calendar day in common numeric and long pt-BR formats \\
+\texttt{list} & same items, ordered or unordered as declared \\
+\texttt{exact} & whole string after normalization; never a substring \\
+\bottomrule
+\end{tabular}
+\caption{Answer types implemented by the grader. The released tasks use only \texttt{integer} (116) and \texttt{float} (4).}
+\label{tab:answertypes}
+\end{table}
+
+\subsection{Human Audit}
+
+\paragraph{Sampling.} Ten open-weight models, served with vLLM with reasoning disabled and context trimming on, attempted each of the 120 tasks three times with at most 20 steps. From their recorded attempts we sampled 300 that ended with a final answer (attempts that hit the step limit or ended in an error were excluded): 150 graded \emph{success} and 150 graded \emph{fail}, spread as evenly as possible across models and preferring distinct tasks. Weak models contribute few successes.
+
+\paragraph{Protocol.} For each sample a reviewer reads the prompt, the model's final answer, the gold answer, the grader's verdict, the answer specification and the sources with their notes, and opens the URLs. The reviewer checks two things: whether the sources support the gold answer, and whether the final answer is really equivalent to it (looking for formatting differences or a different valid reading of the question). The reviewer then records whether the verdict is correct (yes, no, or cannot verify) and, if not, a reason code: ground truth wrong, ambiguous question, equivalent answer rejected for format, wrong answer accepted, or other. Reviewers A and B annotate all samples independently. Reviewer C adjudicates the samples on which they disagree, blind to their labels; the final label is the majority.
+
+\paragraph{Measures.} Grader agreement is the fraction of samples whose final label upholds the verdict, with a 95\% Wilson interval \citep{wilson1927interval}, reported separately for the two strata to give the false-accept and false-reject rates. For annotation reliability we report raw agreement $p_o$ and Gwet's AC1 \citep{gwet2008ac1}, $\text{AC1}=(p_o-p_e)/(1-p_e)$ with $p_e=2\pi(1-\pi)$ and $\pi$ the mean proportion of ``yes'' labels. We prefer AC1 to Cohen's $\kappa$ \citep{cohen1960kappa} because almost all labels are ``yes'', a setting in which $\kappa$ is misleadingly low \citep{feinstein1990paradox}.
+
+\paragraph{Results.} Reviewers A and B gave the same label on 299 of 300 samples ($p_o=0.997$, AC1 $=0.997$). The single disagreement was a \emph{fail} sample of the national-park task discussed below: one reviewer agreed with the grader and the other flagged the ground truth; the adjudicator upheld the verdict because the model's answer was wrong under any reading of the sources. Table~\ref{tab:audit} gives the agreement per stratum.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrcc@{}}
+\toprule
+\textbf{Stratum} & $n$ & \textbf{Upheld} & \textbf{Agreement} & \textbf{95\% CI} \\
+\midrule
+Overall & 300 & 297 & 0.990 & 0.971--0.997 \\
+Graded \emph{success} & 150 & 147 & 0.980 & 0.943--0.993 \\
+Graded \emph{fail} & 150 & 150 & 1.000 & 0.975--1.000 \\
+\bottomrule
+\end{tabular}
+\caption{Human audit of the grader's verdicts. The false-accept rate is $3/150=0.020$ (0.007--0.057) and the false-reject rate $0/150$ (0.000--0.025).}
+\label{tab:audit}
+\end{table}
+
+\paragraph{Fixes.} The three overturned verdicts were one harness bug: runs that finished cleanly without an answer (a null final answer) were never graded and kept a \emph{success} status. All three came from one model and were flagged by both reviewers independently; the bug was corrected. The audit also exposed a task about a national park spanning ``four municipalities'' relied on a Wikipedia article whose list of municipalities differs between its Portuguese and English editions, neither of which supports the gold answer. The task was replaced by one built only from census tables, and all tasks were re-checked against this issue.
+
+\subsection{Synthetic Stress Probe}
+
+The audit measures the grader on answers that models produced, all of them numeric. To isolate the grader from models and tasks, and to cover the other types, we wrote 350 cases: for each of the seven types, 25 correct answers in a legitimate surface form (pt-BR thousands grouping, decimal commas, unit text, Roman numerals, long-form dates, declared aliases and units, values inside a declared tolerance) and 25 near misses (off-by-one values, wrong units, reordered lists, substring containment, spelled-out numbers, impossible dates, values just outside a tolerance). The cases run as a unit test through the same code path as evaluation. Table~\ref{tab:stress} reports sensitivity (accepted correct answers) and specificity (rejected wrong answers).
+
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Type} & \textbf{Sensitivity} & \textbf{Specificity} & \textbf{Acc.} \\
+\midrule
+\texttt{integer} & 24/25 & 24/25 & 0.96 \\
+\texttt{float} & 23/25 & 25/25 & 0.96 \\
+\texttt{quantity} & 22/25 & 25/25 & 0.94 \\
+\texttt{entity} & 22/25 & 25/25 & 0.94 \\
+\texttt{date} & 21/25 & 25/25 & 0.92 \\
+\texttt{list} & 21/25 & 25/25 & 0.92 \\
+\texttt{exact} & 19/25 & 25/25 & 0.88 \\
+\midrule
+All & 152/175 & 174/175 & 0.931 \\
+Numeric (2 types) & 47/50 & 49/50 & 0.96 \\
+Textual (5 types) & 105/125 & 125/125 & 0.92 \\
+\bottomrule
+\end{tabular}
+\caption{Synthetic probe of the grader, 50 cases per answer type. Overall sensitivity is 0.869 (95\% CI 0.811--0.911) and specificity 0.994 (0.968--0.999).}
+\label{tab:stress}
+\end{table}
+
+The grader is precise and not permissive. The single false accept is a word multiplier: ``500 mil'' (500 thousand) is graded as 500, because the parser reads the leading number and takes ``mil'' for unit text. Every other error is a correct answer that was refused, so accuracies measured with this grader are lower bounds. Table~\ref{tab:gradergaps} sorts the 24 errors into classes. No refused textual answer was semantically wrong; each was a correct answer in a format that the matcher does not fold.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabular}{@{}p{3.1cm}rp{3.4cm}@{}}
+\toprule
+\textbf{Failure mode} & \textbf{\#} & \textbf{Example (gold $\rightarrow$ answer)} \\
+\midrule
+Trailing or embedded qualifier & 7 & \emph{Rio de Janeiro} $\rightarrow$ \emph{Rio de Janeiro - RJ} \\
+List formatting & 3 & \emph{A, B, C} $\rightarrow$ bulleted or numbered items \\
+Word multipliers & 3 & 1200000 $\rightarrow$ \emph{1,2 milh\~ao} \\
+Date representation & 3 & 28/08/1993 $\rightarrow$ 28/08/93 \\
+Acronym punctuation & 2 & \emph{EUA} $\rightarrow$ \emph{E.U.A.} \\
+Roman vs.\ Arabic numeral & 1 & \emph{S\'eculo XIX} $\rightarrow$ \emph{s\'eculo 19} \\
+Range separator & 1 & \emph{1250 a 850 a.C.} $\rightarrow$ \emph{1250-850 a.C.} \\
+Unicode minus & 1 & $-37$ with U+2212 \\
+Unit case & 1 & \emph{12 cm\textsuperscript{2}} $\rightarrow$ \emph{12 CM2} \\
+Trailing punctuation on a unit & 1 & \emph{1500 hab} $\rightarrow$ \emph{1500 hab.} \\
+Digit-grouping ambiguity & 1 & 1000.0 $\rightarrow$ 1.000 \\
+\bottomrule
+\end{tabular}
+\caption{The 24 grader errors on the synthetic probe. All are refusals of correct answers except one accepted word multiplier (``500 mil'' for 500).}
+\label{tab:gradergaps}
+\end{table}
+
+\paragraph{Consequence for the release.} The two numeric types are those that the grader handles most faithfully (0.94 sensitivity and 0.98 specificity, against 0.84 and 1.00 for the textual types), because their accepted variation is representational and the parser models it explicitly. Textual answers vary in ways that require judgment: whether ``Rio de Janeiro - RJ'' is the same entity as ``Rio de Janeiro'' is a question that an LLM judge handles well and a parser does not. Since we prefer not to depend on a judge, the released tasks are numeric. Contributors who propose a non-numeric task are asked to test the grader on accepted phrasings and rejected near misses of that task and to report the checks.

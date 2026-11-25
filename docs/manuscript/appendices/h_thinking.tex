@@ -1,0 +1,64 @@
+\section{Reasoning On vs.\ Off}
+\label{app:thinking}
+
+Thirteen model pairs attempted the 120 tasks in the local environment with reasoning off and on. Nine are hybrid models in which one checkpoint toggles reasoning; Tucano3 has no hybrid checkpoint, so each instruct model is paired with its reasoning sibling of the same size. All other settings are equal within a pair (20 steps, planning on, the same snapshot), except the per-step generation budget: with reasoning on, the six models with a 262,144-token window received 16,384 tokens per step instead of 8,192; Qwen3 and the three smaller Tucano3 sizes kept 4,096, and Tucano3-35B-A3B kept 8,192.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lcrrrrcc@{}}
+\toprule
+\textbf{Pair} & \textbf{Budget (off / on)} & \textbf{Off \%} & \textbf{On \%} & $\Delta$ \textbf{pp} & \textbf{Holm} $p$ & \textbf{No-code \% (off / on)} & \textbf{Time, s (off / on)} \\
+\midrule
+Qwen3.6-35B-A3B & 8,192 / 16,384 & 99.2 & 92.5 & $-6.7$ & 0.215 & 0 / 21 & 19 / 148 \\
+Qwen3.8-27B & 8,192 / 16,384 & 98.3 & 97.5 & $-0.8$ & 1.000 & 0 / 2 & 39 / 56 \\
+Qwen3.5-4B & 8,192 / 16,384 & 80.0 & 82.5 & $+2.5$ & 1.000 & 2 / 1 & 95 / 162 \\
+S5-Nano & 8,192 / 16,384 & 78.3 & 46.7 & $-31.7$ & $<0.001$ & 0 / 25 & 84 / 1,368 \\
+Tucano3-35B-A3B & 8,192 / 8,192 & 66.7 & 75.0 & $+8.3$ & 0.985 & 0 / 0 & 14 / 34 \\
+Qwen3-4B & 4,096 / 4,096 & 38.3 & 31.7 & $-6.7$ & 1.000 & 0 / 44 & 56 / 335 \\
+Tucano3-4B & 4,096 / 4,096 & 33.3 & 24.2 & $-9.2$ & 0.791 & 1 / 18 & 83 / 346 \\
+Qwen3.5-2B & 8,192 / 16,384 & 16.7 & 5.8 & $-10.8$ & 0.161 & 2 / 49 & 285 / 2,282 \\
+Qwen3-1.7B & 4,096 / 4,096 & 10.0 & 1.7 & $-8.3$ & 0.076 & 1 / 60 & 41 / 103 \\
+Tucano3-1.5B & 4,096 / 4,096 & 7.5 & 1.7 & $-5.8$ & 0.589 & 2 / 15 & 67 / 166 \\
+Qwen3.5-0.8B & 8,192 / 16,384 & 3.3 & 0.0 & $-3.3$ & 0.875 & 18 / 95 & 292 / 1,823 \\
+Tucano3-0.5B & 4,096 / 4,096 & 0.8 & 0.8 & $0.0$ & 1.000 & 14 / 93 & 96 / 601 \\
+Qwen3-0.6B & 4,096 / 4,096 & 0.0 & 0.0 & $0.0$ & 1.000 & 1 / 43 & 19 / 242 \\
+\bottomrule
+\end{tabular}
+\caption{Accuracy and step health per pair (120 tasks each). \emph{Budget}: new tokens per step. \emph{Time}: mean seconds per attempt. \emph{No-code}: agent steps whose output held no executable code block; the harness answers them with a parsing error and the step is lost.}
+\label{tab:think-pairs}
+\end{table*}
+
+Table~\ref{tab:think-pairs} gives the results per pair. Above the floor, accuracy loss tracks the no-code rate: the three models that keep it at 0--2\% with reasoning on do not lose accuracy (Tucano3-35B-A3B-Think, which never loses a step, gains 8.3\pp), and S5-Nano wastes a quarter of its steps and loses 32\pp.
+
+\paragraph{Why reasoning steps break.} The traces show three ways in which a step ends without code (Table~\ref{tab:think-causes}). (i)~\emph{The reasoning exhausts the budget}: the model is still reasoning at the per-step token limit and emits no answer. This dominates for S5-Nano, the three smaller Tucano3 sizes, Qwen3-0.6B and Qwen3-4B; Tucano3-0.5B-Think reaches its limit on 83\% of its steps. The two runs too large to trace average 15.2k and 8.8k output tokens per step against a 16,384 budget, so the same cause is likely. (ii)~\emph{The reasoning closes but the code opener is missing}: after the end of its reasoning the model writes the action or the answer without opening the code block. This is the main failure of Qwen3-1.7B (55\% of its steps) and of Qwen3.6-35B-A3B. (iii)~\emph{Generation stops inside the reasoning} below the budget, which is less frequent except for the smallest models.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\textbf{Model (reasoning on)} & \textbf{Steps} & \textbf{No code} & \textbf{(i)} & \textbf{(ii)} & \textbf{(iii)} \\
+\midrule
+Qwen3.6-35B-A3B & 715 & 146 & 44 & 101 & 1 \\
+Qwen3.8-27B & 537 & 13 & 2 & 1 & 10 \\
+Qwen3.5-4B & 837 & 12 & 12 & 0 & 0 \\
+S5-Nano & 1,406 & 343 & 243 & 48 & 52 \\
+Tucano3-35B-A3B-Think & 911 & 0 & 0 & 0 & 0 \\
+Qwen3-4B & 1,035 & 440 & 188 & 225 & 27 \\
+Tucano3-4B-Think & 1,833 & 325 & 270 & 38 & 17 \\
+Qwen3-1.7B & 1,350 & 782 & 23 & 736 & 23 \\
+Tucano3-1.5B-Think & 1,887 & 270 & 191 & 71 & 8 \\
+Tucano3-0.5B-Think & 2,209 & 1,959 & 1,740 & 38 & 181 \\
+Qwen3-0.6B & 1,561 & 643 & 433 & 55 & 155 \\
+\bottomrule
+\end{tabular}
+\caption{Reasoning-on steps without code, by cause: (i)~budget exhausted, (ii)~reasoning closed without a code opener, (iii)~stopped inside the reasoning. Runs whose traces could be read.}
+\label{tab:think-causes}
+\end{table}
+
+\paragraph{The doubled budget.} In the runs that received twice the budget, 363 of 3,495 action steps used more than 8,192 tokens, and 344 of those ran on to 16,384. Only 8 of 383 successful attempts contained a step that the smaller budget would have truncated. In our observations, reasoning that does not conclude within about 8k tokens rarely concludes at all. The extra budget mostly doubles the cost of runaway steps without improving completion. S5-Nano is the clearest case: 258 of its steps reach 16,384 tokens, and its attempts take 16 times longer than with reasoning off.
+
+\paragraph{Cost.} Total agent time rises from 40 to 256 hours (6.4 times) and output tokens from about 12M to 86M.

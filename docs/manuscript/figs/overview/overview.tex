@@ -1,0 +1,191 @@
+% EvidenceQuest overview figure (Figure 1).
+% Build:  pdflatex overview.tex && pdftoppm -png -r 300 -singlefile overview.pdf overview
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{times}
+\usepackage[scaled=0.86]{helvet}
+\usepackage{amssymb}
+\usepackage{pifont}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,shapes.symbols,backgrounds,fit,decorations.pathmorphing}
+
+% ---- palette -------------------------------------------------------------
+\definecolor{ink}{HTML}{22303C}
+\definecolor{muted}{HTML}{5F6B76}
+\definecolor{weave}{HTML}{2E8C57}   % sea green (matches macros.tex)
+\definecolor{weavebg}{HTML}{EDF6F0}
+\definecolor{harness}{HTML}{2C6E9B} % steel blue
+\definecolor{harnessbg}{HTML}{ECF3F8}
+\definecolor{grade}{HTML}{B5651D}   % amber / ochre
+\definecolor{gradebg}{HTML}{FAF3E8}
+\definecolor{bad}{HTML}{B23A48}
+\definecolor{card}{HTML}{FFFFFF}
+\definecolor{thrA}{HTML}{2E8C57}
+\definecolor{thrB}{HTML}{2C6E9B}
+\definecolor{thrC}{HTML}{B5651D}
+\definecolor{thrD}{HTML}{7B5EA7}
+
+\newcommand{\cmark}{\ding{51}}
+\newcommand{\xmark}{\ding{55}}
+
+\begin{document}
+\begin{tikzpicture}[
+    x=1cm,y=1cm, font=\sffamily\fontsize{6.6}{7.6}\selectfont, text=ink,
+    >={Stealth[length=1.6mm,width=1.3mm]},
+    panel/.style={rounded corners=3pt, line width=0.5pt},
+    head/.style={font=\sffamily\bfseries\fontsize{8}{9}\selectfont, anchor=west, inner sep=0pt},
+    sub/.style={font=\sffamily\fontsize{6}{7}\selectfont, text=muted, anchor=west, inner sep=0pt},
+    box/.style={draw=#1, fill=card, rounded corners=1.6pt, line width=0.45pt, inner sep=2.2pt, align=center},
+    chip/.style={draw=#1!70, fill=#1!10, rounded corners=1.2pt, line width=0.35pt, inner xsep=2.2pt, inner ysep=1.6pt,
+                 font=\sffamily\fontsize{6}{7}\selectfont},
+    tool/.style={draw=harness!55, fill=white, rounded corners=1pt, line width=0.3pt, inner xsep=1.6pt, inner ysep=1.3pt,
+                 font=\ttfamily\fontsize{5.2}{6}\selectfont},
+    flow/.style={->, line width=0.5pt, draw=#1},
+    flow/.default=ink,
+    thread/.style={line width=0.9pt, draw=#1, line cap=round},
+    num/.style={circle, fill=#1, text=white, inner sep=0.9pt, minimum size=3.3mm,
+                font=\sffamily\bfseries\fontsize{6.5}{7}\selectfont},
+]
+
+% =========================== PANELS ======================================
+\begin{scope}[on background layer]
+\path[panel, draw=weave!60,   fill=weavebg]   (0,0.62)     rectangle (5.2,6.55);
+\path[panel, draw=harness!60, fill=harnessbg] (5.4,0.62)   rectangle (11.0,6.55);
+\path[panel, draw=grade!60,   fill=gradebg]   (11.2,0.62)  rectangle (16.0,6.55);
+\end{scope}
+
+\node[num=weave]   at (0.33,6.25) {1};
+\node[head, text=weave!85!black]   at (0.58,6.26) {Task Weaving};
+\node[sub] at (0.58,5.98) {long-lived sources woven into an evidence chain};
+
+\node[num=harness] at (5.73,6.25) {2};
+\node[head, text=harness!85!black] at (5.98,6.26) {Harness};
+\node[sub] at (5.98,5.98) {one agent loop, a live \emph{or} frozen world};
+
+\node[num=grade]   at (11.53,6.25) {3};
+\node[head, text=grade!85!black]   at (11.78,6.26) {Deterministic Grading};
+\node[sub] at (11.78,5.98) {typed, inspectable, validated by humans};
+
+% =========================== 1. TASK WEAVING =============================
+% long-lived sources
+
+% threads (drawn first so the hop boxes sit on top)
+\draw[thread=thrA] (1.83,5.36) .. controls +(0,-0.45) and +(0,0.5) .. (0.92,4.45);
+\draw[thread=thrB] (0.72,5.36) .. controls +(0,-0.55) and +(-0.2,0.55) .. (2.38,4.45);
+\draw[thread=thrC] (3.10,5.36) .. controls +(0,-0.45) and +(0.2,0.5) .. (2.85,4.45);
+\draw[thread=thrD] (4.30,5.36) .. controls +(0,-0.45) and +(0.1,0.5) .. (4.45,4.45);
+\draw[thread=thrB, opacity=.5] (0.72,5.36) .. controls +(0.5,-0.9) and +(-0.9,0.75) .. (4.0,4.45);
+\node[chip=thrB] (ibge) at (0.72,5.48) {IBGE};
+\node[chip=thrA] (wiki) at (1.83,5.48) {Wikipedia};
+\node[chip=thrC] (cref) at (3.10,5.48) {Crossref};
+\node[chip=thrD] (arx)  at (4.30,5.48) {arXiv};
+
+% hops
+\node[box=weave, minimum width=1.32cm, minimum height=0.62cm] (h1) at (0.92,4.18) {identify\\[-1pt]entity};
+\node[box=weave, minimum width=1.32cm, minimum height=0.62cm] (h2) at (2.60,4.18) {retrieve\\[-1pt]exact value};
+\node[box=weave, minimum width=1.32cm, minimum height=0.62cm] (h3) at (4.28,4.18) {combine \&\\[-1pt]compute};
+\draw[flow=weave] (h1) -- (h2);
+\draw[flow=weave] (h2) -- (h3);
+
+% task card
+\node[box=weave!70, align=left, text width=4.2cm, inner sep=3.2pt, anchor=north,
+      font=\rmfamily\fontsize{6.3}{7.3}\selectfont] (task) at (2.78,3.62)
+  {{\sffamily\bfseries\fontsize{5.8}{6.5}\selectfont\color{weave!85!black}WOVEN TASK (pt-BR; English gloss)}\\[1pt]
+   ``The mathematician born on 7 April 1949 who discovered the minimal surface bearing his surname was born in a town
+   in Paran\'a. What was that town's population in the 2000 Census? \emph{Answer with the integer only}.''\\[1.5pt]
+   {\sffamily\fontsize{5.6}{6.4}\selectfont\color{muted}gold: \textbf{7851}\quad type: \texttt{integer}\quad
+   2 sources}};
+\draw[flow=weave] (h2.south) -- (h2.south |- task.north);
+
+% closed-book loop
+\node[box=weave, minimum height=0.5cm] (probe) at (1.75,0.98) {closed-book probe};
+\node[box=weave, fill=weave!15, minimum height=0.5cm] (eval) at (4.1,0.98) {\textbf{120 tasks}};
+\draw[flow=weave] (task.south -| probe) -- (probe.north);
+\draw[flow=weave] (probe) -- node[above, font=\sffamily\fontsize{5.4}{6}\selectfont, text=muted, inner sep=1.2pt] {not solved} (eval);
+\draw[flow=bad, rounded corners=2pt] (probe.west) -- (0.28,0.98) -- (0.28,2.6) -- (task.west |- 0,2.6);
+\node[rotate=90, font=\sffamily\fontsize{5.2}{6}\selectfont, text=bad, anchor=center] at (0.14,1.8) {solved: rebuild};
+
+% =========================== 2. HARNESS ==================================
+% agent loop
+\node[box=harness, fill=harness!12, minimum width=1.9cm, minimum height=1.1cm, align=center] (llm) at (6.55,4.98)
+   {\textbf{LLM agent}\\[-0.5pt]{\fontsize{5.6}{6.4}\selectfont any backend}\\[-0.5pt]
+    {\fontsize{5.6}{6.4}\selectfont up to 20 steps}};
+\node[box=harness, minimum width=1.9cm, minimum height=1.1cm, align=center] (py) at (9.85,4.98)
+   {\textbf{Python sandbox}\\[-0.5pt]{\fontsize{5.6}{6.4}\selectfont runs each \texttt{<code>} block}\\[-0.5pt]
+    {\fontsize{5.6}{6.4}\selectfont tools are functions}};
+\draw[flow=harness] ($(llm.east)+(0,0.25)$) -- node[above, inner sep=1.4pt, font=\sffamily\fontsize{5.4}{6}\selectfont] {thought + code}
+      ($(py.west)+(0,0.25)$);
+\draw[flow=harness] ($(py.west)+(0,-0.25)$) -- node[below, inner sep=1.4pt, font=\sffamily\fontsize{5.4}{6}\selectfont] {observation}
+      ($(llm.east)+(0,-0.25)$);
+
+% memory
+\node[box=harness!70, minimum width=1.9cm, minimum height=1.3cm, align=center] (mem) at (6.55,3.45)
+   {\textbf{Context manager}\\[0.5pt]{\fontsize{5.6}{6.4}\selectfont trims old steps;}\\[-0.5pt]
+    {\fontsize{5.6}{6.4}\selectfont off-loads them to}\\[-0.5pt]{\fontsize{5.6}{6.4}\selectfont a searchable memory}};
+\draw[flow=harness, <->] (llm.south) -- (mem.north);
+
+% tools
+\node[box=harness!70, minimum width=1.9cm, minimum height=1.3cm, align=center,
+      font=\ttfamily\fontsize{5.3}{6.25}\selectfont] (tools) at (9.85,3.45)
+   {web\_search\\visit\_webpage\\wikipedia\_search\\arxiv\_search\\crossref\_search\\ibge\_municipios\\ibge\_dados};
+\draw[flow=harness] (py.south) -- (tools.north);
+\node[font=\sffamily\fontsize{5.4}{6}\selectfont, text=muted, align=center] at (8.2,3.45) {identical\\[-1pt]tools and\\[-1pt]formats in\\[-1pt]both worlds};
+
+% switch
+\node[box=harness, fill=harness!85, text=white, minimum height=0.36cm, inner ysep=1.5pt,
+      font=\ttfamily\bfseries\fontsize{5.8}{6.5}\selectfont] (sw) at (8.2,2.4) {-{}-env live | local};
+\draw[flow=harness, rounded corners=2pt] (tools.south) |- (sw.east);
+
+% worlds
+\node[cloud, cloud puffs=11, aspect=2.4, draw=bad!70, fill=white, line width=0.45pt, inner sep=0.2pt,
+      minimum width=2.1cm, minimum height=0.82cm, align=center] (live) at (6.75,1.42)
+      {\textbf{Live web}};
+\node[font=\sffamily\fontsize{5.3}{6}\selectfont, text=bad, align=center] at (6.75,0.84)
+      {outages \textperiodcentered{} ranking drift \textperiodcentered{} page edits};
+\node[cylinder, shape border rotate=90, aspect=0.22, draw=harness, fill=white, line width=0.45pt,
+      minimum width=2.55cm, minimum height=0.95cm, align=center, inner sep=1pt] (snap) at (9.65,1.42)
+      {\textbf{Frozen snapshot}\\[-1pt]{\fontsize{5.4}{6}\selectfont 8,977 items \textperiodcentered{} hash-pinned}};
+\node[font=\sffamily\fontsize{5.3}{6}\selectfont, text=harness!85!black, align=center] at (9.65,0.84)
+      {mock APIs \textperiodcentered{} BM25 \textperiodcentered{} confounders};
+\draw[flow=bad, dashed, rounded corners=2pt]  ($(sw.south)+(-0.45,0)$) -- ++(0,-0.17) -| (live.north);
+\draw[flow=harness, rounded corners=2pt] ($(sw.south)+(0.45,0)$) -- ++(0,-0.17) -| (snap.north);
+
+% =========================== 3. GRADING ==================================
+\node[box=grade, minimum width=4.2cm, minimum height=0.48cm, font=\ttfamily\fontsize{6.2}{7}\selectfont] (fa) at (13.6,5.42)
+     {final\_answer("7.851")};
+\node[box=grade, fill=grade!12, minimum width=1.25cm, minimum height=0.62cm] (g1) at (12.07,4.42) {normalize};
+\node[box=grade, fill=grade!12, minimum width=1.25cm, minimum height=0.62cm] (g2) at (13.6,4.42) {parse by\\[-1pt]answer type};
+\node[box=grade, fill=grade!12, minimum width=1.25cm, minimum height=0.62cm] (g3) at (15.13,4.42) {compare\\[-1pt]to gold};
+\draw[flow=grade] (fa.south -| g1) -- (g1.north);
+\draw[flow=grade] (g1) -- (g2);
+\draw[flow=grade] (g2) -- (g3);
+\node[font=\sffamily\fontsize{5.6}{6.4}\selectfont, text=muted, anchor=west] at (11.42,3.82)
+     {\texttt{7.851} $\rightarrow$ 7851 = 7851};
+\node[font=\sffamily\bfseries\fontsize{6.4}{7}\selectfont, text=weave!85!black, anchor=east] (ok) at (15.78,3.82) {\cmark{} success};
+\draw[flow=grade] (g3.south) -- (g3.south |- ok.north);
+\node[font=\sffamily\fontsize{5.6}{6.4}\selectfont, text=muted, anchor=west] at (11.42,3.5)
+     {\texttt{7850} $\rightarrow$ 7850 $\neq$ 7851};
+\node[font=\sffamily\bfseries\fontsize{6.4}{7}\selectfont, text=bad, anchor=east] at (15.78,3.5) {\xmark{} fail};
+
+% no judge
+\node[box=bad!70, fill=white, minimum width=4.2cm, minimum height=0.42cm, text=bad,
+      font=\sffamily\bfseries\fontsize{6.2}{7}\selectfont] (nj) at (13.6,2.98) {no LLM judge anywhere in the loop};
+
+% validation
+\node[box=grade, align=left, text width=4.0cm, inner sep=3pt, anchor=north] (val) at (13.6,2.6)
+  {{\bfseries\color{grade!85!black}Human audit}\; 300 graded answers,\\
+   99.0\% agreement \textperiodcentered{} 0/150 false rejections\\[2pt]
+   {\bfseries\color{grade!85!black}Stress probe}\; 350 synthetic cases,\\
+   numeric types: 0.94 sens.\ / 0.98 spec.};
+\node[font=\sffamily\fontsize{5.6}{6.4}\selectfont, text=muted, align=center] at (13.6,0.86)
+  {answer accuracy \textperiodcentered{} pass@$k$ \textperiodcentered{} full traces};
+
+% =========================== CRITERIA STRIP ==============================
+\node[chip=weave,   minimum width=5.2cm, minimum height=0.4cm, font=\sffamily\bfseries\fontsize{6.6}{7.4}\selectfont, text=weave!80!black]
+      at (2.6,0.26) {Capability Isolation};
+\node[chip=harness, minimum width=5.6cm, minimum height=0.4cm, font=\sffamily\bfseries\fontsize{6.6}{7.4}\selectfont, text=harness!80!black]
+      at (8.2,0.26) {Environmental Reproducibility};
+\node[chip=grade,   minimum width=4.8cm, minimum height=0.4cm, font=\sffamily\bfseries\fontsize{6.6}{7.4}\selectfont, text=grade!80!black]
+      at (13.6,0.26) {Evaluation Verifiability \textperiodcentered{} Grader Reliability};
+\end{tikzpicture}
+\end{document}

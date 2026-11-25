@@ -1,0 +1,121 @@
+\section{Task Weaving in Detail}
+\label{app:weaving}
+
+\subsection{Task Format and Sources}
+
+A task is one JSON object with an identifier (the MD5 hash of the prompt), the prompt in pt-BR, the gold answer, the answer specification read by the grader (\tool{answer\_type} and, optionally, aliases, units, tolerances and list ordering), and a \tool{sources} list. Each source is a URL and a one-line note that states the fact the URL proves, written as the tools display it (e.g., ``7851 habitantes''). The harness reads only the prompt, the gold answer and the answer specification; the sources can never affect a score. They serve reviewers, who can verify an answer without redoing the research, and the snapshot builder, which derives from them what the offline environment must contain (Appendix~\ref{app:environment}).
+
+The 120 tasks carry 414 source entries (2--8 per task). Table~\ref{tab:sources} shows their distribution.
+\begin{table}[h]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{1.6cm}rrp{3.65cm}@{}}
+\toprule
+\textbf{Source family} & \textbf{Entries} & \textbf{Share} & \textbf{What tasks take from it} \\
+\midrule
+IBGE (two public APIs) & 255 & 62\% & municipal population, area, density, GDP value added, cattle herds \\
+Portuguese Wikipedia & 125 & 30\% & identifying people, works and places from described attributes \\
+Crossref & 32 & 8\% & author counts, page ranges and years of mid-tail articles \\
+arXiv & 2 & $<$1\% & submission dates \\
+\bottomrule
+\end{tabular}
+\caption{Evidence sources of the 120 tasks.}
+\label{tab:sources}
+\end{table}
+
+\subsection{Weaving Techniques}
+
+Table~\ref{tab:techniques} lists the five techniques. Most tasks combine two or three of them.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{3.15cm}p{4.2cm}@{}}
+\toprule
+\textbf{Technique} & \textbf{What it forces the agent to do} \\
+\midrule
+\textsc{filter-and-intersect} & Find \emph{which} entity satisfies several constraints, e.g.\ by ranking a whole table. \\
+\textsc{extract-obscure-fact} & Retrieve a precise, low-salience public fact buried in a table or record. \\
+\textsc{temporal-snapshot} & Recover a value as it was at a specific date or census, not its current state. \\
+\textsc{retrieve-calculate} & Retrieve exact values and compute over them; computation is never requested on its own. \\
+\textsc{multi-hop-retrieval} & Chain dependent lookups in which each answer seeds the next query. \\
+\bottomrule
+\end{tabular}
+\caption{The five weaving techniques.}
+\label{tab:techniques}
+\end{table}
+
+\subsection{Task Families and Examples}
+
+For analysis we group the tasks into six families by weaving pattern (Table~\ref{tab:families}). The examples below are English glosses of the original pt-BR prompts.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabular}{@{}clr@{}}
+\toprule
+ & \textbf{Pattern} & \textbf{Tasks} \\
+\midrule
+A & person $\rightarrow$ birthplace $\rightarrow$ population & 27 \\
+B & landmark $\rightarrow$ municipality $\rightarrow$ population & 28 \\
+C & ranking over a table $\rightarrow$ population & 26 \\
+D & expression: population and area & 12 \\
+E & expression: bibliographic operands & 15 \\
+F & expression: municipal GDP components & 12 \\
+\bottomrule
+\end{tabular}
+\caption{Task families in the released task file. Populations, areas and GDP components come from IBGE; bibliographic operands come from Crossref, alone or mixed with IBGE values. The closed-book study (Appendix~\ref{app:closedbook}) used the preceding revision, in which the same classifier assigned 22 tasks to B and 32 to C; some tasks were made harder afterward.}
+\label{tab:families}
+\end{table}
+
+\begin{tcolorbox}[colback=seagreen!4,colframe=seagreen!60,boxrule=0.4pt,left=3pt,right=3pt,top=2pt,bottom=2pt,fontupper=\footnotesize,breakable]
+\textbf{A.} ``The Brazilian mathematician born on 7 April 1949, known for discovering the minimal surface that bears his surname, was born in a municipality in the interior of Paran\'a. What was the resident population of that municipality in the 2000 Demographic Census, according to IBGE? Answer only with the integer number of inhabitants, without a thousands separator and without other words.'' \hfill Gold: 7851
+
+\smallskip
+\textbf{B.} ``The state park in Minas Gerais created in 1973, famous for its caves and for the \emph{Janela do C\'eu}, lies in the Ibitipoca range. What was the resident population in the 1991 Demographic Census of the municipality where the park is located, according to IBGE? [format instruction]'' \hfill Gold: 14641
+
+\smallskip
+\textbf{C.} ``According to IBGE's 2022 Demographic Census, the municipality with the third-highest population density in Piau\'i had what resident population in the 1991 Demographic Census? [format instruction]'' \hfill Gold: 16191
+
+\smallskip
+\textbf{D.} ``Compute $((59 + y) \times (x + 39))$. Let $x$ be the territorial area (km\textsuperscript{2}) of the municipality where the essayist, poet and novelist from Minas Gerais born on 29 September 1936 was born, and $y$ the territorial area (km\textsuperscript{2}) of the municipality with the second-largest resident population of Par\'a in the 1991 Census, both according to the 2022 Census. Answer only with the number, with two decimal places separated by a point.'' \hfill Gold: 27670810.07
+
+\smallskip
+\textbf{E.} ``Compute $((y \times (z + 58)) / (x / y))$. Let $x$ be the number of authors of the article [title] published in 2013 in \emph{Hoehnea}; $y$ the number of pages of the article [title] published in 2012 in \emph{Semina: Ci\^encias Agr\'arias}; and $z$ the sum of the 2013 GDP at current prices (thousand reais) of the two municipalities with the highest population densities of Para\'iba according to the 2022 Census. [format instruction]'' \hfill Gold: 340024256
+
+\smallskip
+\textbf{F.} ``Compute $(((x - z) - (z + y)) - 84)$. Let $x$ be the 2019 gross value added of industry (thousand reais) of the municipality with the third-largest area of Rond\^onia; $y$ the population estimated by IBGE on 1 July 2008 for that municipality; and $z$ the population estimated on 1 July 2008 for the municipality where the Luso-Brazilian baroque priest and moralist writer born in 1652 was born. [format instruction]'' \hfill Gold: 219997
+\end{tcolorbox}
+
+The source list of task A has two entries: the Wikipedia article that gives the birthplace (Congonhinhas, PR), and the IBGE API call that returns its population in 2000. Task F has five: the biography, two population estimates, the state ranking by area, and the GDP table.
+
+\subsection{Why Closed-Book Resistance Cannot Be Predicted}
+
+Our working assumption is that the whole public internet is potentially known to the model. The sources we use are public, long-lived and heavily mirrored, which is what makes them good evidence and also what places them in training data. Six observations from our probing rounds explain why authoring-time intuition fails. (i)~Fame is a weak proxy: models reproduced census populations of small municipalities. (ii)~Recall is stochastic: several tasks were solved in one of five attempts, so a single probe under-reports leakage. (iii)~Derived values are free once the operands are recalled, since arithmetic is deterministic. (iv)~Small value spaces (an author count, a one-digit page count) can be hit by chance. (v)~The target moves with every model generation, and different models know different things. (vi)~Identification does not help if the entity is known: ``where was X born?'' followed by a lookup is two recalls for a model that knows both.
+
+The construction-time probes used models from three families (GPT-6, GLM-5.3 and DeepSeek-V4). Under the rules below, 87\% of candidate tasks resisted these probes on average; the remainder were moved to a rejected set and rebuilt.
+
+\subsection{The Twelve Hardness Rules}
+
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=3pt]
+\item \textbf{Assume the headline fact is in the weights.} The hinge of a task must live in a table, a footnote, an annex or an administrative record.
+\item \textbf{Never state a value the answer depends on.} Identifiers count as values: an arXiv identifier encodes a date, a DOI a registrant and year.
+\item \textbf{Never name the entity the model has to identify.} Describe it by attributes, so that the first hop is a lookup and not a name match.
+\item \textbf{Prefer entity identification over value lookup.} Filtering and intersecting forces enumeration; a lookup on a named entity degenerates into recall.
+\item \textbf{Treat census tables as famous, area included.} Headline census totals are memorized even for mid-sized cities, and area is repeated in every infobox. Area is better used as an identifier (``the largest municipality of the state'') than as an operand.
+\item \textbf{Retire the ``year gap between two famous companies'' shape.} Founding years of well-known companies are free recall however the arithmetic is arranged.
+\item \textbf{Retire famous-paper bibliometrics.} Use mid-tail works and fields that are not in the abstract.
+\item \textbf{Ban textbook constants and world records as hinges.}
+\item \textbf{Make every expression depend on at least two retrieved values.} Perturbing any operand must change the result; reject canceling sub-expressions and expressions dominated by a constant.
+\item \textbf{Make every hop non-obvious and the chain non-memorable.} Join facts from different domains, so that the pair is not stored together.
+\item \textbf{Reach for low-republication sources.} The fewer places a fact is repeated, the less likely it is in the weights.
+\item \textbf{Probe before shipping, and never repeat a shape.} A task must fail without tools and succeed with them; expression skeletons are unique across the dataset.
+\end{enumerate}
+
+In the released set these rules translate into the following levers: more hops and sources per task; interdependent steps, in which the first lookup selects the entity of the next; non-headline variables such as municipal GDP and its sectoral components; hand-built expressions that are unique dataset-wide; cross-domain joins (a bibliographic record woven with a statistical value); aggregates over sets that need a whole table; people described by attributes and chosen from the mid-tail (8--22 Wikidata sitelinks); and large value spaces. Every operand was fetched live, re-derived in a second pass with the cache bypassed, and stored with its source note.
+
+\subsection{Trade-offs}
+
+Adversarial filtering makes the benchmark harder for the filtering models and their relatives than for unrelated models, which should be kept in mind when comparing them. More hops also make the tool-using setting costlier and add places where a prompt can become ambiguous (ties in a ranking, renamed municipalities, biographies that disagree across sources); rankings must have a margin to the next candidate, and person and place claims are checked against more than one source. Some series are revised by the agency after we record them, so notes carry retrieval dates and gold answers are re-verified before a release.

@@ -1,0 +1,23 @@
+% EvidenceQuest macros (compact version for ACL 2027 submission)
+\usepackage{xspace}
+\usepackage{xcolor}
+\usepackage{pifont}
+\usepackage{amssymb}
+\usepackage[nointegrals]{wasysym}
+\definecolor{seagreen}{rgb}{0.18,0.55,0.34}
+\definecolor{eqred}{HTML}{B23A48}
+\definecolor{eqamber}{HTML}{B5651D}
+\definecolor{eqblue}{HTML}{2C6E9B}
+
+\newcommand{\evidencequest}{\emph{EvidenceQuest}\xspace}
+
+% Criteria marks used in the benchmark-comparison table
+\newcommand{\yes}{\textcolor{seagreen}{\ding{51}}}
+\newcommand{\no}{\textcolor{eqred}{\ding{55}}}
+\newcommand{\partly}{\textcolor{eqamber}{$\LEFTcircle$}}
+\newcommand{\na}{\textcolor{gray}{--}}
+
+% Inline code / tool names, model identifiers
+\newcommand{\tool}[1]{\texttt{#1}}
+\newcommand{\model}[1]{\textsc{#1}}
+\newcommand{\pp}{\,pp\xspace}

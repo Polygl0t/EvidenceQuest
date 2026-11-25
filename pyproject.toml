@@ -1,0 +1,82 @@
+[build-system]
+requires = ["setuptools>=75.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "evidencequest"
+version = "0.1.0"
+description = "EvidenceQuest 🧭 Task Weaving for Evidence-Grounded Agent Challenges — a Portuguese (pt-BR) benchmark for web agents"
+requires-python = ">=3.10"
+dependencies = [
+    "accelerate",
+    "transformers>=5.14.0,<5.18",
+    "smolagents[litellm,transformers]>=1.26.0",
+    "datasets>=3.0",
+    "python-dotenv>=1.0",
+    "pyyaml>=6.0",
+    "sympy>=1.13",
+    "ddgs>=9.0.0",
+    "wikipedia-api==0.16.0",
+    "arxiv>=4.0.1",
+    "markdownify>=0.14.1",
+]
+
+[project.optional-dependencies]
+vllm = [
+    "vllm>=0.28.0",
+    "cuda-toolkit[nvcc]",
+]
+# Deterministic local environment (`--env local`, `evidencequest-local`): the mock API
+# server and the parquet snapshot reader.  Not needed for live runs.
+local = [
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+    "pyarrow>=15.0",
+]
+dev = [
+    "pre-commit>=4.0",
+    "pytest>=8.0",
+    "ruff>=0.9",
+    "httpx>=0.27",
+]
+
+[project.scripts]
+evidencequest = "evidencequest.run_eval:cli"
+evidencequest-local = "evidencequest.local.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+evidencequest = ["prompts/*.yaml"]
+
+[tool.ruff]
+src = ["src"]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # Pyflakes
+    "I",   # isort (import ordering)
+    "B",   # flake8-bugbear
+    "C4",  # flake8-comprehensions
+    "UP",  # pyupgrade
+    "SIM", # flake8-simplify
+]
+ignore = [
+    "E501", # line too long (handled by formatter)
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["evidencequest"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+docstring-code-format = true

@@ -1,0 +1,46 @@
+\section{Harness Details}
+\label{app:harness}
+
+\subsection{Agent Loop and Records}
+
+Each task is attempted a configurable number of times. For each attempt the harness creates a fresh artifact scope and memory file, renders the system prompt (in pt-BR) and the task, optionally runs one planning step, and lets the agent take up to $N$ (default used is 20) action steps. An action step is a thought followed by a Python block between \texttt{<code>} tags, executed in a restricted interpreter in which the tools are functions; the agent ends an attempt by calling \tool{final\_answer}. A step without a parsable code block is answered with a parsing error and is lost.
+
+Every step is recorded with its token usage, errors and observations. A run directory contains the full traces, the run configuration, and the final results. Interrupted runs can be resumed from a checkpoint if the run signature matches.
+
+\paragraph{Metrics.} \emph{Answer accuracy} is the mean over tasks of the fraction of attempts whose recorded final answer matches the gold answer; an attempt counts whenever its recorded answer matches, including an answer forced after the step limit. \emph{Pass@$k$} is the fraction of tasks solved in at least one of $k$ attempts. The \emph{max-steps rate} is the share of attempts that used the whole step budget without producing an answer; reporting it separately distinguishes a model that keeps searching from one that answers wrongly.
+
+\subsection{Context Management}
+
+Every model call must fit the whole rendered conversation into the context window minus the generation budget. The harness computes an input budget once per run,
+\[
+\text{budget} = \text{window} - \text{max new tokens} - 512,
+\]
+where the 512-token reserve absorbs differences between its own token count and the server's. A wrong window silently disables every protection, so the window is resolved in decreasing order of authority: an explicit override, the limit that a running vLLM engine enforces, the model configuration, the tokenizer's declared maximum (which often over-advertises), a provider table for API models, and a fallback of 32,768 tokens with a warning.
+
+\paragraph{Trimming.} Before each call, if the conversation exceeds the budget, the harness evicts messages from the middle of the conversation, oldest first and by role: tool observations, then other messages, then assistant turns. The system prompt, the task and the last four messages are never touched. Only as a last resort are the oldest survivors dropped.
+
+\paragraph{Memory off-load.} Dropping old observations destroys the facts that a multi-hop task needs. An evicted message is therefore written in full to a memory file and replaced in the conversation by a digest of at most 200 characters and a block pointer. A compact index of all blocks (at most 4,000 characters) is injected into the task message, which the trimmer never touches, so the pointers outlive the messages that carried them. The agent retrieves a block with the artifact tools. Texts shorter than 800 characters are not off-loaded.
+
+\paragraph{Artifact spill.} A tool output longer than 20,000 characters is written to a file in the attempt's artifact scope, and the observation is replaced by a preview and a banner that names the file and the exact calls that search or read it.
+
+\subsection{Configuration of the Reported Runs}
+
+Open-weight models were served with vLLM in bfloat16; API models were called through LiteLLM. Sampling temperature, nucleus threshold and seed were left unset, so each backend used its defaults. Table~\ref{tab:runconfig} lists the settings that varied between studies. Context windows and per-step generation budgets follow each model's limits: 262,144 and 8,192 tokens for the Qwen3.5, Qwen3.6, Qwen3.8, S5-Nano and lumi models, 40,960 and 4,096 for Qwen3, 131,072 and 8,192 for Tucano3-35B-A3B, and 32,768 and 4,096 for the smaller Tucano3 models and AMALIA.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Study} & \textbf{Env.} & \textbf{Tries} & \textbf{Plan} & \textbf{Think} & \textbf{Models} \\
+\midrule
+Main (pass@3) & local & 3 & on & off$^\dagger$ & 26 \\
+Closed-book & none & 1 & off & off & 13 \\
+Live vs.\ local & both & 1 & on & off & 10 \\
+Thinking off/on & local & 1 & on & both & 13 pairs \\
+\bottomrule
+\end{tabular}
+\caption{Settings of the four studies. All use at most 20 steps, context trimming, memory off-load and artifact spill. $^\dagger$Except the Tucano3-Think checkpoints, which always reason. In the thinking study, the six models with a 262,144-token window ran with 16,384 new tokens per step when reasoning was on.}
+\label{tab:runconfig}
+\end{table}

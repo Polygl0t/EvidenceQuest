@@ -1,0 +1,315 @@
+{
+  "environment": {
+    "env": "local",
+    "local_url": "http://127.0.0.1:40463",
+    "local_autostart": true,
+    "snapshot_sha256": "02806859ceeba990677786cec683314b13dcd829e78e3e226e3c99f9cbfbbb20",
+    "snapshot_date": "2026-11-06",
+    "snapshot_schema_version": 1,
+    "snapshot_rows_per_service": {
+      "arxiv": 26,
+      "crossref": 500,
+      "ibge_agregados": 552,
+      "ibge_localidades": 3,
+      "ibge_sidra": 555,
+      "web": 5298,
+      "wikipedia": 2043
+    }
+  },
+  "num_tries": 1,
+  "num_tasks": 120,
+  "model": {
+    "model_type": "vllm",
+    "model_id": "/lustre/scratch/data/polyglot/models/qwen3.5-4b",
+    "api_base": "",
+    "dtype": "bfloat16",
+    "max_new_tokens": 16384,
+    "temperature": null,
+    "top_p": null,
+    "top_k": null,
+    "model_max_len": null,
+    "enable_thinking": true,
+    "model_revision": "main",
+    "tokenizer_revision": "main",
+    "seed": null,
+    "context_window": 262144,
+    "context_trimming": true
+  },
+  "tools": [
+    {
+      "name": "python_interpreter",
+      "class": "smolagents.default_tools.PythonInterpreterTool",
+      "description": "This is a tool that evaluates python code. It can be used to perform calculations.",
+      "settings": {
+        "timeout_seconds": 120
+      }
+    },
+    {
+      "name": "final_answer",
+      "class": "smolagents.default_tools.FinalAnswerTool",
+      "description": "Provides a final answer to the given problem.",
+      "settings": {}
+    },
+    {
+      "name": "web_search",
+      "class": "evidencequest.tools.RegionGoogleSearchTool",
+      "description": "Performs a google web search for your query then returns a string of the top search results. For bibliographic facts about a published work — DOI, author list and author count, publication year, journ",
+      "settings": {
+        "provider": "serpapi",
+        "region": "br",
+        "google_domain": "google.com.br",
+        "request_timeout": 30.0
+      }
+    },
+    {
+      "name": "visit_webpage",
+      "class": "evidencequest.tools.LocalVisitWebpageTool",
+      "description": "Visits a webpage at the given url and reads its content as a markdown string. Use this to browse webpages.",
+      "settings": {
+        "max_output_length": 1000000000
+      }
+    },
+    {
+      "name": "wikipedia_search",
+      "class": "evidencequest.tools.RegionWikipediaSearchTool",
+      "description": "Fetches a Wikipedia article by title and returns its text (or summary) together with its URL. The query is matched against article titles, so pass a short, title-like phrase (e.g. 'Ayrton Senna' or 'G",
+      "settings": {
+        "language": "pt",
+        "content_type": "text"
+      }
+    },
+    {
+      "name": "arxiv_search",
+      "class": "evidencequest.tools.ArxivSearchTool",
+      "description": "Searches arXiv, the open-access preprint server for physics, mathematics, computer science, quantitative biology/finance/statistics and economics, and returns each matching paper's title, authors, pub",
+      "settings": {
+        "max_results": 5,
+        "abstract_max_chars": 1200
+      }
+    },
+    {
+      "name": "ibge_municipios",
+      "class": "evidencequest.tools.IbgeMunicipiosTool",
+      "description": "Resolves a Brazilian municipality name to its official IBGE code (and home state), which is the identifier required by `ibge_dados`. Use it whenever you know a municipality by name and need its code, ",
+      "settings": {
+        "timeout": 30.0
+      }
+    },
+    {
+      "name": "ibge_dados",
+      "class": "evidencequest.tools.IbgeDadosTool",
+      "description": "Fetches official IBGE statistics for a Brazilian municipality or state: resident population (Censo 2022, or 1970-2010), yearly population estimates, territorial area, population density and municipal ",
+      "settings": {
+        "timeout": 30.0
+      }
+    },
+    {
+      "name": "crossref_search",
+      "class": "evidencequest.tools.CrossrefSearchTool",
+      "description": "Looks up scholarly works in Crossref (the DOI metadata registry). Pass `doi` to fetch the exact record for a DOI, or `query` for a bibliographic search. Each result lists the title, the full author li",
+      "settings": {
+        "timeout": 30.0,
+        "mailto": "evidencequest@example.com"
+      }
+    },
+    {
+      "name": "search_artifact",
+      "class": "evidencequest.tools.SearchArtifactTool",
+      "description": "Searches the text of an artifact — a tool output that was too large and was saved to a file (the truncation banner gives its path). Use it like grep/ctrl-F to locate a fact: pass a `pattern` (plain te",
+      "settings": {}
+    },
+    {
+      "name": "read_artifact",
+      "class": "evidencequest.tools.ReadArtifactTool",
+      "description": "Reads a range of lines from an artifact — a tool output that was too large and was saved to a file (the truncation banner gives its path). Use it to page through the content or to read a section you l",
+      "settings": {}
+    },
+    {
+      "name": "list_artifacts",
+      "class": "evidencequest.tools.ListArtifactsTool",
+      "description": "Lists the artifacts (saved tool outputs) available for the current task, with their size in characters and lines. Use it when you are not sure which files exist before calling `search_artifact` or `re",
+      "settings": {}
+    }
+  ],
+  "run": {
+    "model_type": "vllm",
+    "model_id": "/lustre/scratch/data/polyglot/models/qwen3.5-4b",
+    "api_base": "",
+    "dtype": "bfloat16",
+    "max_new_tokens": 16384,
+    "temperature": null,
+    "top_p": null,
+    "top_k": null,
+    "model_max_len": null,
+    "context_window": 262144,
+    "context_trimming": true,
+    "tool_output_max_chars": 20000,
+    "artifact_spill": true,
+    "artifact_dir": "artifacts",
+    "memory_offload": true,
+    "memory_file_name": "memory.md",
+    "memory_digest_chars": 200,
+    "memory_index_max_chars": 4000,
+    "enable_thinking": true,
+    "model_revision": "main",
+    "tokenizer_revision": "main",
+    "seed": null,
+    "dataset": "/lustre/scratch/data/polyglot/EvidenceQuest/data/eval.jsonl",
+    "split": "test",
+    "dataset_hash": "5cb8f0f5ffe0e4299c52a764cb4172c94b27cee38b200f1615db0b49368cd63d",
+    "prompt_file": "/lustre/scratch/data/polyglot/EvidenceQuest/src/evidencequest/prompts/system_prompt.yaml",
+    "prompt_hash": "b4bb614e4b99bb8864e985ff7dbb13a67e75acd4d120589b567e45caa006fa0a",
+    "num_tries": 1,
+    "max_steps": 20,
+    "executor_timeout": 120,
+    "tools": [
+      {
+        "name": "python_interpreter",
+        "class": "smolagents.default_tools.PythonInterpreterTool",
+        "description": "This is a tool that evaluates python code. It can be used to perform calculations.",
+        "settings": {
+          "timeout_seconds": 120
+        }
+      },
+      {
+        "name": "final_answer",
+        "class": "smolagents.default_tools.FinalAnswerTool",
+        "description": "Provides a final answer to the given problem.",
+        "settings": {}
+      },
+      {
+        "name": "web_search",
+        "class": "evidencequest.tools.RegionGoogleSearchTool",
+        "description": "Performs a google web search for your query then returns a string of the top search results. For bibliographic facts about a published work — DOI, author list and author count, publication year, journ",
+        "settings": {
+          "provider": "serpapi",
+          "region": "br",
+          "google_domain": "google.com.br",
+          "request_timeout": 30.0
+        }
+      },
+      {
+        "name": "visit_webpage",
+        "class": "evidencequest.tools.LocalVisitWebpageTool",
+        "description": "Visits a webpage at the given url and reads its content as a markdown string. Use this to browse webpages.",
+        "settings": {
+          "max_output_length": 1000000000
+        }
+      },
+      {
+        "name": "wikipedia_search",
+        "class": "evidencequest.tools.RegionWikipediaSearchTool",
+        "description": "Fetches a Wikipedia article by title and returns its text (or summary) together with its URL. The query is matched against article titles, so pass a short, title-like phrase (e.g. 'Ayrton Senna' or 'G",
+        "settings": {
+          "language": "pt",
+          "content_type": "text"
+        }
+      },
+      {
+        "name": "arxiv_search",
+        "class": "evidencequest.tools.ArxivSearchTool",
+        "description": "Searches arXiv, the open-access preprint server for physics, mathematics, computer science, quantitative biology/finance/statistics and economics, and returns each matching paper's title, authors, pub",
+        "settings": {
+          "max_results": 5,
+          "abstract_max_chars": 1200
+        }
+      },
+      {
+        "name": "ibge_municipios",
+        "class": "evidencequest.tools.IbgeMunicipiosTool",
+        "description": "Resolves a Brazilian municipality name to its official IBGE code (and home state), which is the identifier required by `ibge_dados`. Use it whenever you know a municipality by name and need its code, ",
+        "settings": {
+          "timeout": 30.0
+        }
+      },
+      {
+        "name": "ibge_dados",
+        "class": "evidencequest.tools.IbgeDadosTool",
+        "description": "Fetches official IBGE statistics for a Brazilian municipality or state: resident population (Censo 2022, or 1970-2010), yearly population estimates, territorial area, population density and municipal ",
+        "settings": {
+          "timeout": 30.0
+        }
+      },
+      {
+        "name": "crossref_search",
+        "class": "evidencequest.tools.CrossrefSearchTool",
+        "description": "Looks up scholarly works in Crossref (the DOI metadata registry). Pass `doi` to fetch the exact record for a DOI, or `query` for a bibliographic search. Each result lists the title, the full author li",
+        "settings": {
+          "timeout": 30.0,
+          "mailto": "evidencequest@example.com"
+        }
+      },
+      {
+        "name": "search_artifact",
+        "class": "evidencequest.tools.SearchArtifactTool",
+        "description": "Searches the text of an artifact — a tool output that was too large and was saved to a file (the truncation banner gives its path). Use it like grep/ctrl-F to locate a fact: pass a `pattern` (plain te",
+        "settings": {}
+      },
+      {
+        "name": "read_artifact",
+        "class": "evidencequest.tools.ReadArtifactTool",
+        "description": "Reads a range of lines from an artifact — a tool output that was too large and was saved to a file (the truncation banner gives its path). Use it to page through the content or to read a section you l",
+        "settings": {}
+      },
+      {
+        "name": "list_artifacts",
+        "class": "evidencequest.tools.ListArtifactsTool",
+        "description": "Lists the artifacts (saved tool outputs) available for the current task, with their size in characters and lines. Use it when you are not sure which files exist before calling `search_artifact` or `re",
+        "settings": {}
+      }
+    ],
+    "enable_planning": true,
+    "code_block_opening_tag": "<code>",
+    "code_block_closing_tag": "</code>",
+    "env": "local",
+    "local_snapshot_sha256": "02806859ceeba990677786cec683314b13dcd829e78e3e226e3c99f9cbfbbb20",
+    "local_snapshot_date": "2026-11-06"
+  },
+  "manifest_sha256": "056b7c1971300b3b16214e2a839e2102d8982168a6f58f75931bc6a2c8c63312",
+  "answer_accuracy": 0.825,
+  "answer_accuracy_std_error": 0.0348,
+  "pass_at_k": 0.825,
+  "pass_at_k_std_error": 0.0348,
+  "pass_at_k_attempts": 1,
+  "pass_at_k_curve": {
+    "1": 0.825
+  },
+  "tasks_solved_at_least_once": 99,
+  "max_steps_attempts": 13,
+  "max_steps_rate": 0.1083,
+  "steps_stats": {
+    "avg": 7,
+    "min": 3,
+    "max": 20
+  },
+  "tokens_stats": {
+    "input": {
+      "avg": 130458,
+      "min": 20742,
+      "max": 2784706
+    },
+    "output": {
+      "avg": 6907,
+      "min": 1275,
+      "max": 232474
+    },
+    "total": {
+      "avg": 137364,
+      "min": 22219,
+      "max": 3017180
+    }
+  },
+  "time_stats": {
+    "avg": 162.36,
+    "min": 25.159099,
+    "max": 7012.737119
+  },
+  "memory_offload_attempts": 1,
+  "memory_blocks": 19,
+  "memory_chars_spilled": 1011538,
+  "memory_recalls": 0,
+  "total_examples": 120,
+  "total_success": 99,
+  "total_fail": 21,
+  "total_answer_correct": 99
+}

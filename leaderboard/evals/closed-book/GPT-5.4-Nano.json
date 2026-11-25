@@ -1,0 +1,134 @@
+{
+  "num_tries": 1,
+  "num_tasks": 120,
+  "model": {
+    "model_type": "litellm",
+    "model_id": "openai/openai/gpt-5.4-nano",
+    "api_base": "http://131.220.150.238:8080",
+    "dtype": null,
+    "max_new_tokens": 8192,
+    "temperature": null,
+    "top_p": null,
+    "top_k": null,
+    "model_max_len": 100000,
+    "enable_thinking": false,
+    "model_revision": null,
+    "tokenizer_revision": null,
+    "seed": null,
+    "context_window": 100000,
+    "context_trimming": true
+  },
+  "tools": [
+    {
+      "name": "final_answer",
+      "class": "smolagents.default_tools.FinalAnswerTool",
+      "description": "Provides a final answer to the given problem.",
+      "settings": {}
+    },
+    {
+      "name": "python_interpreter",
+      "class": "smolagents.agents.CodeAgent (built-in executor)",
+      "description": "Executes any Python code inside <code> blocks. Always available.",
+      "settings": {},
+      "always_available": true
+    }
+  ],
+  "run": {
+    "model_type": "litellm",
+    "model_id": "openai/openai/gpt-5.4-nano",
+    "api_base": "http://131.220.150.238:8080",
+    "dtype": null,
+    "max_new_tokens": 8192,
+    "temperature": null,
+    "top_p": null,
+    "top_k": null,
+    "model_max_len": 100000,
+    "context_window": 100000,
+    "context_trimming": true,
+    "tool_output_max_chars": 20000,
+    "artifact_spill": true,
+    "artifact_dir": "artifacts",
+    "memory_offload": true,
+    "memory_file_name": "memory.md",
+    "memory_digest_chars": 200,
+    "memory_index_max_chars": 4000,
+    "enable_thinking": false,
+    "model_revision": null,
+    "tokenizer_revision": null,
+    "seed": null,
+    "dataset": "data/eval.jsonl",
+    "split": "test",
+    "dataset_hash": "dc957193a2f5ebfbca2dbf609deedf65ed523aa1f596a5cee444c040d2fe71f7",
+    "language": "pt",
+    "prompt_file": "/home/nicholas/Documents/EvidenceQuest/src/evidencequest/prompts/pt.yaml",
+    "prompt_hash": "a21b261f9a2fa2d1fe511c37a1e5f9c0098a49d73320513b9e0d915485c2595a",
+    "num_tries": 1,
+    "max_steps": 20,
+    "executor_timeout": 120,
+    "tools": [
+      {
+        "name": "final_answer",
+        "class": "smolagents.default_tools.FinalAnswerTool",
+        "description": "Provides a final answer to the given problem.",
+        "settings": {}
+      },
+      {
+        "name": "python_interpreter",
+        "class": "smolagents.agents.CodeAgent (built-in executor)",
+        "description": "Executes any Python code inside <code> blocks. Always available.",
+        "settings": {},
+        "always_available": true
+      }
+    ],
+    "enable_planning": false,
+    "code_block_opening_tag": "<code>",
+    "code_block_closing_tag": "</code>"
+  },
+  "manifest_sha256": "0b97bdcc35c50d32a3d30187f888697069a964fb21c2ac9f49f3ad6de3fb55d6",
+  "answer_accuracy": 0.0,
+  "answer_accuracy_std_error": 0.0,
+  "pass_at_k": 0.0,
+  "pass_at_k_std_error": 0.0,
+  "pass_at_k_attempts": 1,
+  "pass_at_k_curve": {
+    "1": 0.0
+  },
+  "tasks_solved_at_least_once": 0,
+  "max_steps_attempts": 64,
+  "max_steps_rate": 0.5333,
+  "steps_stats": {
+    "avg": 14,
+    "min": 2,
+    "max": 20
+  },
+  "tokens_stats": {
+    "input": {
+      "avg": 68738,
+      "min": 4974,
+      "max": 146121
+    },
+    "output": {
+      "avg": 1936,
+      "min": 249,
+      "max": 3535
+    },
+    "total": {
+      "avg": 70674,
+      "min": 5259,
+      "max": 149004
+    }
+  },
+  "time_stats": {
+    "avg": 25.34,
+    "min": 2.90895,
+    "max": 44.471236
+  },
+  "memory_offload_attempts": 0,
+  "memory_blocks": 0,
+  "memory_chars_spilled": 0,
+  "memory_recalls": 6,
+  "total_examples": 120,
+  "total_success": 0,
+  "total_fail": 120,
+  "total_answer_correct": 0
+}
