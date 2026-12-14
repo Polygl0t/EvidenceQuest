@@ -2,7 +2,8 @@
 
 # EvidenceQuest 🧭 <br> A Woven, Deterministically Graded Benchmark for Reproducible Evaluations of Web Agents
 
-[![Dataset on HF](https://huggingface.co/datasets/huggingface/badges/resolve/main/dataset-on-hf-md-dark.svg)](https://huggingface.co/datasets/Polygl0t/EvidenceQuest)
+<a href="https://huggingface.co/datasets/Polygl0t/EvidenceQuest"><img src="https://huggingface.co/datasets/huggingface/badges/resolve/main/dataset-on-hf-md-dark.svg" alt="Dataset on HF" height="24"></a><br>
+<a href="https://arxiv.org/abs/2612.16826"><img src="https://img.shields.io/badge/arXiv-2612.16826-b31b1b?logo=arxiv&logoColor=white" alt="arXiv" height="24"></a>
 
 **A Portuguese (pt-BR) benchmark of web-agent tasks, built by *weaving* verifiable evidence chains, graded without an LLM judge, and replayable offline from a frozen snapshot.**
 
