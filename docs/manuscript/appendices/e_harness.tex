@@ -36,11 +36,12 @@ Open-weight models were served with vLLM in bfloat16; API models were called thr
 \textbf{Study} & \textbf{Env.} & \textbf{Tries} & \textbf{Plan} & \textbf{Think} & \textbf{Models} \\
 \midrule
 Main (pass@3) & local & 3 & on & off$^\dagger$ & 26 \\
-Closed-book & none & 1 & off & off & 13 \\
+Closed-book (first) & none & 1 & off & off & 13 \\
+Closed-book (final) & none & 1 & off & off & 5 \\
 Live vs.\ local & both & 1 & on & off & 10 \\
 Thinking off/on & local & 1 & on & both & 13 pairs \\
 \bottomrule
 \end{tabular}
-\caption{Settings of the four studies. All use at most 20 steps, context trimming, memory off-load and artifact spill. $^\dagger$Except the Tucano3-Think checkpoints, which always reason. In the thinking study, the six models with a 262,144-token window ran with 16,384 new tokens per step when reasoning was on.}
+\caption{Settings of the four studies. All use at most 20 steps, context trimming, memory off-load and artifact spill. When an attempt reaches the step limit without a submitted answer, the harness asks the model once more for a final answer, which is graded like any other. $^\dagger$Except the Tucano3-Think checkpoints, which always reason. In the thinking study, the six models with a 262,144-token window ran with 16,384 new tokens per step when reasoning was on.}
 \label{tab:runconfig}
 \end{table}

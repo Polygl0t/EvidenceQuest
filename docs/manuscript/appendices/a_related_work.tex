@@ -29,3 +29,14 @@ This appendix justifies the entries of Table~\ref{tab:criteria}. The assessments
 \item[DeepResearch Bench~II \citep{li2026deepresearchbench2}.] 9,430 binary rubrics derived from expert reports are scored by an LLM; the human effort validates the rubrics and not the error rates of the grader. Agents search the live web.
 \item[CompareDR \citep{wu2026comparedr}.] A hybrid LLM evaluator performs pointwise audits and pairwise comparisons and is validated against 80 blinded human preferences (86.25\% agreement), without false-positive or false-negative rates; the graded reports come from systems that answer open-web queries.
 \end{description}
+
+\subsection{Two Frozen-Environment Benchmarks}
+
+Two benchmarks already freeze their environment, and we list them in Table~\ref{tab:criteria} because they are the closest precedents for our fourth criterion.
+
+\begin{description}[leftmargin=1em,itemsep=2pt,topsep=3pt,font=\normalfont\bfseries]
+\item[WebArena \citep{zhou2024webarena}.] Agents act on self-hosted, containerized copies of four websites, so the environment is reproducible. Success is decided by programmatic checks of the returned answer and of the resulting site state; these are deterministic except for a fuzzy answer match that calls a language model, hence the partial mark. The paper reports no error rates for these validators. Capability isolation is not assessed: the tasks act on site-specific state, and recall of public facts is not the concern there.
+\item[BrowseComp-Plus \citep{chen2026browsecompplus}.] Pairs the BrowseComp questions with a fixed, human-verified corpus of about 100,000 documents, which makes retrieval reproducible and lets retriever and agent be studied separately. Final answers are graded by an LLM judge whose error rates are not reported, and the paper adds an oracle condition with the supporting documents in context, but no condition without retrieval.
+\end{description}
+
+\evidencequest does not introduce frozen retrieval. What it adds to these two is a heterogeneous tool chain (web search, page fetching and four structured APIs) served offline in the formats of the live tools, a paired live counterpart that measures what freezing changes, and scoring without a model.

@@ -39,11 +39,12 @@ plt.rcParams.update(
 INK, MUTED = "#22303C", "#8A949E"
 GREEN, BLUE, AMBER, RED = "#2E8C57", "#2C6E9B", "#B5651D", "#B23A48"
 
-# (a) closed-book vs. with tools (local, answer accuracy over 3 attempts)
+# (a) closed-book vs. with tools (local, answer accuracy over 3 attempts).
+# Closed-book: final task file for DeepSeek-V4.1-Flash and GPT-6-Luna, first round otherwise.
 A = [
-    ("DeepSeek-V4.1-Flash", 0.8, 99.2),
+    ("DeepSeek-V4.1-Flash", 0.0, 99.2),
     ("Qwen3.8-27B", 0.0, 99.2),
-    ("GPT-6-Luna", 12.5, 94.7),
+    ("GPT-6-Luna", 8.3, 94.7),
     ("Qwen3.6-35B-A3B", 0.0, 94.2),
     ("Mistral-Small", 0.0, 81.4),
     ("Qwen3.5-4B", 0.0, 78.3),

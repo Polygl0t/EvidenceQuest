@@ -29,7 +29,7 @@ All & 45.7 [42.9, 48.5] & 48.9 [46.1, 51.7] & $+3.2$ & 470 & 78 & 117 & 16.3 & -
 \label{tab:ll-models}
 \end{table*}
 
-Seven of the ten models move by 5\pp or less, well inside their confidence intervals. Ranking is preserved (Pearson $r=0.99$, Spearman $\rho=0.95$, Kendall $\tau=0.86$): of the 45 model pairs, three swap order and one is tied in one environment; one swap is a one-task difference at the ceiling and the other two are caused by live search failures. Per-task solve counts correlate at $r=0.66$ between environments, and 92 of 120 tasks are within one solver of each other.
+Seven of the ten models move by 5\pp or less, well inside their confidence intervals. Equal pooled accuracy does not mean equal outcomes per task: on the five runs with healthy live search, 293 task outcomes are correct in both environments, 48 only live and 48 only local, which gives 56.8\% in both. For each of these five models the share of discordant tasks is below the noise bound of Table~\ref{tab:ll-models}, so the disagreement is no larger than two runs of the same model in one environment could show, but a non-significant paired test is not a test of equivalence, and with one run per environment we cannot separate sampling variation from differences in what each environment lets an agent find. Ranking is preserved (Pearson $r=0.99$, Spearman $\rho=0.95$, Kendall $\tau=0.86$): of the 45 model pairs, three swap order and one is tied in one environment; one swap is a one-task difference at the ceiling and the other two are caused by live search failures. Per-task solve counts correlate at $r=0.66$ between environments, and 92 of 120 tasks are within one solver of each other.
 
 \subsection{Degraded Live Search}
 

@@ -1,4 +1,7 @@
 {
+  "environment": {
+    "env": "live"
+  },
   "num_tries": 1,
   "num_tasks": 120,
   "model": {
@@ -56,12 +59,11 @@
     "model_revision": null,
     "tokenizer_revision": null,
     "seed": null,
-    "dataset": "data/eval.jsonl",
+    "dataset": "/home/EvidenceQuest/data/eval.jsonl",
     "split": "test",
-    "dataset_hash": "dc957193a2f5ebfbca2dbf609deedf65ed523aa1f596a5cee444c040d2fe71f7",
-    "language": "pt",
-    "prompt_file": "/home/nicholas/Documents/EvidenceQuest/src/evidencequest/prompts/pt.yaml",
-    "prompt_hash": "a21b261f9a2fa2d1fe511c37a1e5f9c0098a49d73320513b9e0d915485c2595a",
+    "dataset_hash": "08c0fd73a2a7fa6449c84774a7339a19c78bf7ca0e7079b24dca84335ddc81e8",
+    "prompt_file": "/home/EvidenceQuest/src/evidencequest/prompts/system_prompt.yaml",
+    "prompt_hash": "b4bb614e4b99bb8864e985ff7dbb13a67e75acd4d120589b567e45caa006fa0a",
     "num_tries": 1,
     "max_steps": 20,
     "executor_timeout": 120,
@@ -84,7 +86,7 @@
     "code_block_opening_tag": "<code>",
     "code_block_closing_tag": "</code>"
   },
-  "manifest_sha256": "cd69307e9e5bca16029427f53d4f8625644a4845f53d78562331a36a17f7c5af",
+  "manifest_sha256": "ed2c4582796c35cd9712ced87532be0815b12a28edd74b98c9ada28590f29758",
   "answer_accuracy": 0.0,
   "answer_accuracy_std_error": 0.0,
   "pass_at_k": 0.0,
@@ -94,8 +96,8 @@
     "1": 0.0
   },
   "tasks_solved_at_least_once": 0,
-  "max_steps_attempts": 3,
-  "max_steps_rate": 0.025,
+  "max_steps_attempts": 1,
+  "max_steps_rate": 0.0083,
   "steps_stats": {
     "avg": 7,
     "min": 2,
@@ -103,30 +105,30 @@
   },
   "tokens_stats": {
     "input": {
-      "avg": 36126,
-      "min": 5574,
-      "max": 212604
+      "avg": 32861,
+      "min": 5458,
+      "max": 146462
     },
     "output": {
-      "avg": 2414,
-      "min": 517,
-      "max": 10384
+      "avg": 2299,
+      "min": 401,
+      "max": 8150
     },
     "total": {
-      "avg": 38540,
-      "min": 6608,
-      "max": 222988
+      "avg": 35159,
+      "min": 5859,
+      "max": 152140
     }
   },
   "time_stats": {
-    "avg": 28.05,
-    "min": 6.807221,
-    "max": 121.045747
+    "avg": 31.44,
+    "min": 6.37663,
+    "max": 98.73865
   },
   "memory_offload_attempts": 0,
   "memory_blocks": 0,
   "memory_chars_spilled": 0,
-  "memory_recalls": 110,
+  "memory_recalls": 0,
   "total_examples": 120,
   "total_success": 0,
   "total_fail": 120,

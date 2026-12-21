@@ -32,6 +32,27 @@ Qwen3-0.6B & 4,096 / 4,096 & 0.0 & 0.0 & $0.0$ & 1.000 & 1 / 43 & 19 / 242 \\
 
 Table~\ref{tab:think-pairs} gives the results per pair. Above the floor, accuracy loss tracks the no-code rate: the three models that keep it at 0--2\% with reasoning on do not lose accuracy (Tucano3-35B-A3B-Think, which never loses a step, gains 8.3\pp), and S5-Nano wastes a quarter of its steps and loses 32\pp.
 
+\paragraph{What the lost accuracy turns into.} Table~\ref{tab:think-outcomes} splits the attempts of the nine hybrid models by how they ended. With reasoning on, 79 fewer attempts are correct; 40 more end with a wrong submitted answer and 38 more at the step limit. Lost steps thus surface in both ways: an agent that wastes steps either runs out of them or answers from less evidence. The comparison on attempts without broken steps that we report in \S\ref{sec:thinking} is descriptive and not a causal decomposition, because the reasoning mode itself determines which attempts have no broken step. The study also does not match budgets within the hybrid pairs that received 16,384 tokens per step, and it uses a single action format; a structured tool-calling interface, which does not depend on the model opening a code block, might change the result. We therefore claim only that reasoning-enabled generation lowered end-to-end accuracy under this interface.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{\textbf{Off}} & \multicolumn{2}{c}{\textbf{On}} \\
+\textbf{Outcome} & $n$ & \% & $n$ & \% \\
+\midrule
+Correct answer & 509 & 47.1 & 430 & 39.8 \\
+Wrong submitted answer & 164 & 15.2 & 204 & 18.9 \\
+Step limit, no correct answer & 406 & 37.6 & 444 & 41.1 \\
+Error & 1 & 0.1 & 2 & 0.2 \\
+\bottomrule
+\end{tabular}
+\caption{Outcomes of the 1,080 attempts of the nine hybrid models in each reasoning mode.}
+\label{tab:think-outcomes}
+\end{table}
+
 \paragraph{Why reasoning steps break.} The traces show three ways in which a step ends without code (Table~\ref{tab:think-causes}). (i)~\emph{The reasoning exhausts the budget}: the model is still reasoning at the per-step token limit and emits no answer. This dominates for S5-Nano, the three smaller Tucano3 sizes, Qwen3-0.6B and Qwen3-4B; Tucano3-0.5B-Think reaches its limit on 83\% of its steps. The two runs too large to trace average 15.2k and 8.8k output tokens per step against a 16,384 budget, so the same cause is likely. (ii)~\emph{The reasoning closes but the code opener is missing}: after the end of its reasoning the model writes the action or the answer without opening the code block. This is the main failure of Qwen3-1.7B (55\% of its steps) and of Qwen3.6-35B-A3B. (iii)~\emph{Generation stops inside the reasoning} below the budget, which is less frequent except for the smallest models.
 
 \begin{table}[h]

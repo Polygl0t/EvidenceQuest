@@ -1,10 +1,13 @@
 {
+  "environment": {
+    "env": "live"
+  },
   "num_tries": 1,
   "num_tasks": 120,
   "model": {
     "model_type": "litellm",
-    "model_id": "openai/openai/gpt-6-luna",
-    "api_base": "http://131.220.150.238:8080",
+    "model_id": "openrouter/openai/gpt-6-luna",
+    "api_base": "https://openrouter.ai/api/v1",
     "dtype": null,
     "max_new_tokens": 8192,
     "temperature": null,
@@ -35,8 +38,8 @@
   ],
   "run": {
     "model_type": "litellm",
-    "model_id": "openai/openai/gpt-6-luna",
-    "api_base": "http://131.220.150.238:8080",
+    "model_id": "openrouter/openai/gpt-6-luna",
+    "api_base": "https://openrouter.ai/api/v1",
     "dtype": null,
     "max_new_tokens": 8192,
     "temperature": null,
@@ -56,12 +59,11 @@
     "model_revision": null,
     "tokenizer_revision": null,
     "seed": null,
-    "dataset": "data/eval.jsonl",
+    "dataset": "/home/EvidenceQuest/data/eval.jsonl",
     "split": "test",
-    "dataset_hash": "dc957193a2f5ebfbca2dbf609deedf65ed523aa1f596a5cee444c040d2fe71f7",
-    "language": "pt",
-    "prompt_file": "/home/nicholas/Documents/EvidenceQuest/src/evidencequest/prompts/pt.yaml",
-    "prompt_hash": "a21b261f9a2fa2d1fe511c37a1e5f9c0098a49d73320513b9e0d915485c2595a",
+    "dataset_hash": "08c0fd73a2a7fa6449c84774a7339a19c78bf7ca0e7079b24dca84335ddc81e8",
+    "prompt_file": "/home/EvidenceQuest/src/evidencequest/prompts/system_prompt.yaml",
+    "prompt_hash": "b4bb614e4b99bb8864e985ff7dbb13a67e75acd4d120589b567e45caa006fa0a",
     "num_tries": 1,
     "max_steps": 20,
     "executor_timeout": 120,
@@ -84,51 +86,51 @@
     "code_block_opening_tag": "<code>",
     "code_block_closing_tag": "</code>"
   },
-  "manifest_sha256": "7a54cf374c16aa67518a50e1e05a8de8dc2ede5774500dc36741c4e4e31cb0b4",
-  "answer_accuracy": 0.125,
-  "answer_accuracy_std_error": 0.0303,
-  "pass_at_k": 0.125,
-  "pass_at_k_std_error": 0.0303,
+  "manifest_sha256": "9c53a568894d96d2a37ea2a868b485eabf1bdbefbfa44c0d0784369c8ba4b902",
+  "answer_accuracy": 0.0833,
+  "answer_accuracy_std_error": 0.0253,
+  "pass_at_k": 0.0833,
+  "pass_at_k_std_error": 0.0253,
   "pass_at_k_attempts": 1,
   "pass_at_k_curve": {
-    "1": 0.125
+    "1": 0.0833
   },
-  "tasks_solved_at_least_once": 15,
-  "max_steps_attempts": 12,
-  "max_steps_rate": 0.1,
+  "tasks_solved_at_least_once": 10,
+  "max_steps_attempts": 6,
+  "max_steps_rate": 0.05,
   "steps_stats": {
-    "avg": 6,
+    "avg": 5,
     "min": 1,
     "max": 20
   },
   "tokens_stats": {
     "input": {
-      "avg": 19258,
-      "min": 2336,
-      "max": 75117
+      "avg": 13545,
+      "min": 2354,
+      "max": 76181
     },
     "output": {
-      "avg": 6029,
-      "min": 332,
-      "max": 62503
+      "avg": 4182,
+      "min": 415,
+      "max": 32034
     },
     "total": {
-      "avg": 25287,
-      "min": 3004,
-      "max": 136313
+      "avg": 17727,
+      "min": 2971,
+      "max": 105803
     }
   },
   "time_stats": {
-    "avg": 67.76,
-    "min": 5.588667,
-    "max": 618.417645
+    "avg": 41.31,
+    "min": 5.05656,
+    "max": 277.307963
   },
   "memory_offload_attempts": 0,
   "memory_blocks": 0,
   "memory_chars_spilled": 0,
   "memory_recalls": 0,
   "total_examples": 120,
-  "total_success": 13,
-  "total_fail": 107,
-  "total_answer_correct": 15
+  "total_success": 9,
+  "total_fail": 111,
+  "total_answer_correct": 10
 }

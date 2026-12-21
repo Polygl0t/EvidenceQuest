@@ -58,19 +58,11 @@ One try per task with no tools (`--no-tools`): the model can only answer from it
 
 | Model | Answer accuracy | Answer accuracy SE | Max steps | Avg tokens |
 | --- | ---: | ---: | ---: | ---: |
-| GPT-6.1-Sol | 13.33% | 3.12% | 0.00% | 3,167 |
-| GPT-6-Luna | 12.50% | 3.03% | 10.00% | 25,287 |
-| DeepSeek-V4-Pro | 7.50% | 2.41% | 2.50% | 19,448 |
-| DeepSeek-V4.1-Flash | 0.83% | 0.83% | 10.00% | 30,666 |
-| GPT-6.1-Terra | 0.83% | 0.83% | 0.00% | 3,985 |
-| GPT-5.4-Nano | 0.00% | 0.00% | 53.33% | 70,674 |
-| LFM2.5-24B-A2B | 0.00% | 0.00% | 6.67% | 92,357 |
-| Mistral-Medium-1126 | 0.00% | 0.00% | 2.50% | 38,540 |
-| Mistral-Small-1126 | 0.00% | 0.00% | 0.00% | 14,713 |
-| Qwen3-4B | 0.00% | 0.00% | 4.17% | 19,678 |
-| Qwen3.5-4B | 0.00% | 0.00% | 51.67% | 479,355 |
-| Qwen3.6-35B-A3B | 0.00% | 0.00% | 27.50% | 365,296 |
-| Qwen3.8-27B | 0.00% | 0.00% | 25.83% | 135,107 |
+| GPT-6.1-Sol | 10.83% | 2.85% | 0.00% | 3,188 |
+| GPT-6-Luna | 8.33% | 2.53% | 5.00% | 17,727 |
+| DeepSeek-V4-Pro | 5.83% | 2.15% | 2.50% | 22,350 |
+| DeepSeek-V4.1-Flash | 0.00% | 0.00% | 0.00% | 14,401 |
+| Mistral-Medium-1126 | 0.00% | 0.00% | 0.83% | 35,159 |
 
 ## Pass@1 Local — Think ON vs. OFF
 

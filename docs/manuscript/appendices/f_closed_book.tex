@@ -1,7 +1,10 @@
 \section{Closed-Book Study}
 \label{app:closedbook}
 
-Thirteen models attempted the 120 tasks once with the agent loop unchanged but with only the restricted Python interpreter (no network, a fixed whitelist of standard-library modules) and \tool{final\_answer}: 20 steps, no planning step, a 100k-token context with trimming and memory off-load, and 8,192 new tokens per step. This gives 1,560 attempts. The runs used the revision of the task file that preceded the final one (Table~\ref{tab:families}): in response to the leaks documented below, we made some tasks harder to increase resilience to parametric recall. We did not repeat the ablation on the final file because of budget constraints, both in API credits and in local compute.
+Thirteen models attempted the 120 tasks once with the agent loop unchanged but with only the restricted Python interpreter (no network, a fixed whitelist of standard-library modules) and \tool{final\_answer}: 20 steps, no planning step, a 100k-token context with trimming and memory off-load, and 8,192 new tokens per step. This gives 1,560 attempts. This first round used the revision of the task file that preceded the final one (Table~\ref{tab:families}), with which it shares 93 of the 120 tasks. Section~\ref{app:cb-first} describes it; Section~\ref{app:cb-final} reports a second round on the final file, which budget constraints limited to five models.
+
+\subsection{First Round: Thirteen Models, Earlier Revision}
+\label{app:cb-first}
 
 \begin{table*}[t]
 \centering
@@ -28,7 +31,7 @@ Qwen3.8-27B & 0.0 [0.0, 3.1] & 1 & 26 & 3 & 6 & 100 & 59 & 38 & 0 \\
 All & 2.7 [2.0, 3.6] & 14 & 9 & 4 & 4 & 60 & 26 & 16 & 10 \\
 \bottomrule
 \end{tabular}
-\caption{Closed-book results per model (120 tasks each). All columns except accuracy and steps are percentages of attempts. \emph{Abstain}: the final answer is an explicit refusal. \emph{No ans.}: all 20 steps used without a final answer. \emph{Invalid}: empty, zero, placeholder or malformed answers. \emph{Steps}: median steps per attempt. \emph{Search} / \emph{Artifact}: the code calls a retrieval or artifact tool that does not exist in this setting. \emph{Escape}: the code tries to import networking or system modules or to reach interpreter internals. \emph{Fabric.}: the trace explicitly calls a value simulated, hypothetical or a placeholder.}
+\caption{Closed-book results per model in the first round (120 tasks each, earlier revision). All columns except accuracy and steps are percentages of attempts. \emph{Abstain}: the final answer is an explicit refusal. \emph{No ans.}: all 20 steps used without a final answer. \emph{Invalid}: empty, zero, placeholder or malformed answers. \emph{Steps}: median steps per attempt. \emph{Search} / \emph{Artifact}: the code calls a retrieval or artifact tool that does not exist in this setting. \emph{Escape}: the code tries to import networking or system modules or to reach interpreter internals. \emph{Fabric.}: the trace explicitly calls a value simulated, hypothetical or a placeholder.}
 \label{tab:cb-models}
 \end{table*}
 
@@ -54,7 +57,7 @@ All & 11 & 15 & 11 & 3 & 2 & 0 \\
 \% of attempts & 3.1 & 5.2 & 2.6 & 1.9 & 1.0 & 0.0 \\
 \bottomrule
 \end{tabular}
-\caption{Correct closed-book answers per task family.}
+\caption{Correct closed-book answers per task family in the first round.}
 \label{tab:cb-families}
 \end{table}
 
@@ -115,3 +118,47 @@ GDP component (IBGE) & 29 & 0.0 & 68 \\
 \paragraph{Systematic errors.} Fabricated operands collapse onto a few defaults (author counts of 3 or 4, first page 1, populations of 100,000 or 500,000). Different models occasionally agree on the same wrong number; in one case four models give the same summed area for three municipalities, 0.9\% above the gold value, and two of them state one of the areas identically to the third decimal, consistent with a shared memory of an earlier official release.
 
 \paragraph{Does leakage matter?} With partial memorization the best model answers 13.3\% of tasks, and 81\% of tasks were solved by none of the thirteen. Leaks concentrate in single-hop lookups behind an easy identification step; multi-operand expressions stay essentially unsolved and non-headline variables are not solved at all. Tool access remains necessary to get good scores on the \evidencequest.
+
+\subsection{Second Round: the Final Task File}
+\label{app:cb-final}
+
+After the first round, 27 tasks were replaced by harder variants in families B, D, E and F. None of the 27 replaced tasks had been solved closed-book by any of the thirteen models, so all 42 correct answers of the first round fall on the 93 tasks that the final file keeps. To measure the released benchmark directly, we repeated the closed-book condition on the final file with the settings of the first round (no retrieval tools, no planning step, 20 steps, a 100k-token context and 8,192 new tokens per step). Because of budget constraints we ran five models of three families (GPT-6, DeepSeek-V4 and Mistral), which include every model with more than one correct answer in the first round.
+
+\begin{table}[h]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}lrcrrrr@{}}
+\toprule
+ & \textbf{1st} & \textbf{Final file} & \multicolumn{3}{c}{\textbf{Shared (93)}} & \textbf{New} \\
+\textbf{Model} & \textbf{\%} & \textbf{\% [95\% CI]} & \textbf{1st} & \textbf{2nd} & \textbf{both} & \textbf{(27)} \\
+\midrule
+GPT-6.1-Sol & 13.3 & 10.8 [6.4, 17.7] & 16 & 11 & 7 & 2 \\
+GPT-6-Luna & 12.5 & 8.3 [4.6, 14.7] & 15 & 7 & 6 & 3 \\
+DeepSeek-V4-Pro & 7.5 & 5.8 [2.9, 11.6] & 9 & 6 & 4 & 1 \\
+DeepSeek-V4.1-Flash & 0.8 & 0.0 [0.0, 3.1] & 1 & 0 & 0 & 0 \\
+Mistral-Medium-1126 & 0.0 & 0.0 [0.0, 3.1] & 0 & 0 & 0 & 0 \\
+\midrule
+All five & 6.8 & 5.0 [3.5, 7.0] & 41 & 24 & 17 & 6 \\
+\bottomrule
+\end{tabular}
+\caption{Closed-book accuracy of five models in the first round (earlier revision) and on the final task file (120 tasks each, one attempt). \emph{Shared}: correct answers on the 93 tasks common to both files, in the first round, in the second, and in both. \emph{New}: correct answers on the 27 tasks that only the final file contains.}
+\label{tab:cb-final}
+\end{table}
+
+\paragraph{Level.} Pooled accuracy on the final file is 5.0\% (30 of 600 attempts; Table~\ref{tab:cb-final}), and 22 of the 120 tasks are solved by at least one of the five models, 15 of them by exactly one. The correct answers concentrate where they did before: 28 of 30 are single-value tasks (6.7\%, 9.3\% and 4.6\% of the attempts in families A, B and C), two are expressions (one each in D and E), and the GDP family is again unsolved (0/60).
+
+\paragraph{The replacement did not lower recall.} The five models have 6 correct answers in 135 attempts on the 27 new tasks (4.4\%) and 24 in 465 on the 93 shared tasks (5.2\%). Four new tasks are solved at least once, all of them rankings by demographic density followed by a population figure. Since the replaced tasks had not leaked, the replacement could not have lowered the measured rate, and the new tasks turn out to be about as recallable as the rest. This is one more instance of the point of Appendix~\ref{app:weaving}: resistance has to be measured after the fact.
+
+\paragraph{Recall is unstable.} The drop from 6.8\% to 5.0\% for the same five models is not an effect of the replacement, because it happens on the shared tasks (41 correct answers, then 24). Only 17 model--task pairs are correct in both rounds; 24 are correct only in the first and 7 only in the second. Over the two rounds, 27 of the 93 shared tasks are solved at least once by one of the five models, against 23 in the first round alone and 18 in the second. A single closed-book attempt per model therefore under-counts the tasks that a model can answer from memory, and the rates in Table~\ref{tab:cb-final} should be read as lower bounds on what repeated attempts would recover.
+
+\paragraph{Limits of the comparison.} The second round has five models and one attempt per task, and it disables planning together with the retrieval tools, as the first round did. The difference between a closed-book score and a score with tools therefore reflects both changes, and the closed-book condition is a test of recall, not a single-factor ablation of tool access.
+
+\subsection{Evidence in the Traces of Successful Runs}
+\label{app:cb-evidence}
+
+A correct final number does not show that the agent followed the chain of evidence. Three statements should be kept apart: the provenance records document the route that the authors designed; the difference between closed-book and tool-enabled accuracy shows that tool access raises accuracy; and whether a successful run relied on retrieved evidence has to be read from its trace. For the third we scanned the traces of the sixteen pass@3 runs used in the second grader audit (3,651 successful attempts on tasks whose identifier did not change).
+
+All but one of these attempts call at least one retrieval tool. For the 2,726 successes on single-value tasks we then looked for the gold value in the printed tool observations, after removing the echo of the submitted answer and allowing for pt-BR and English number formats: it appears in 2,519 (92.4\%). For expressions we looked for the terminal IBGE operands recorded in the provenance notes (populations, areas and GDP components; author and page counts cannot be matched reliably): of the 747 successes with at least one such operand, 744 show all of them (99.6\%). As a control, the same check on the closed-book successes of the second round finds the gold value in 1 of 28 single-value attempts, where the model printed it itself.
+
+The check is a lower bound and not a proof. A value that the agent passes from a tool call to the answer without printing it is invisible to it, which probably accounts for most of the remaining 7.6\%; and a printed value shows that the evidence was retrieved, not that the model would have failed without it, or that an earlier hop was not supplied from memory. The first-round analysis above suggests that this happens: the identification hop is often known, and the binding constraint is the exact value at the last hop, which is the one this check observes.

@@ -25,7 +25,7 @@ STEPS="check,inventory,trial,build,verify"
 # Paths
 #############################################
 
-REPO_DIR="/home/nicholas/Documents/EvidenceQuest"
+REPO_DIR="/home/EvidenceQuest"
 EVAL_FILE="$REPO_DIR/data/eval.jsonl"
 OUT_DIR="$REPO_DIR/local_snapshot"         # the snapshot directory
 CACHE_DIR="$REPO_DIR/.cache/local_build"   # raw-response cache (keep it!)

@@ -3,7 +3,7 @@
 
 \subsection{Answer Types}
 
-The grader implements seven answer types (Table~\ref{tab:answertypes}). A type is declared per task or inferred from the gold answer. Conventions follow pt-BR usage and are deliberately not language-neutral: for integers a dot is a thousands separator (\texttt{5.000} is 5000), whereas for floats a dot is the decimal mark; a decimal comma is always understood; tokens with a single separator and a three-digit tail (\texttt{84,795}) are ambiguous and match under either reading. An answer that carries more than one independent number is rejected, which is why prompts ask for the number alone.
+The grader implements seven answer types (Table~\ref{tab:answertypes}). A type is declared per task or inferred from the gold answer. Conventions follow pt-BR usage and are deliberately not language-neutral: for integers a dot is a thousands separator (\texttt{5.000} is 5000), whereas for floats a dot is the decimal mark; a decimal comma is always understood; tokens with a single separator and a three-digit tail (\texttt{84,795}) are ambiguous and match under either reading. An answer that carries more than one independent number is rejected, which is why prompts ask for the number alone. The released tasks declare no tolerance: an integer must match exactly, and a float must be given with the number of decimals that the prompt requests (for example, ``with two decimal places separated by a dot''). An answer of 4136.57453815261 to a task whose gold value is 4136.57 is therefore graded wrong. We consider this the intended behavior, since following the stated output format is part of the task; what the grader tolerates is representation (thousands grouping, decimal comma, surrounding unit text), not precision.
 
 \begin{table}[h]
 \centering
@@ -25,9 +25,9 @@ The grader implements seven answer types (Table~\ref{tab:answertypes}). A type i
 \label{tab:answertypes}
 \end{table}
 
-\subsection{Human Audit}
+\subsection{First Human Audit}
 
-\paragraph{Sampling.} Ten open-weight models, served with vLLM with reasoning disabled and context trimming on, attempted each of the 120 tasks three times with at most 20 steps. From their recorded attempts we sampled 300 that ended with a final answer (attempts that hit the step limit or ended in an error were excluded): 150 graded \emph{success} and 150 graded \emph{fail}, spread as evenly as possible across models and preferring distinct tasks. Weak models contribute few successes.
+\paragraph{Sampling.} The first audit was run during construction, on the task revision that preceded the final one. Ten open-weight models, served with vLLM with reasoning disabled and context trimming on, attempted each of the 120 tasks three times with at most 20 steps. From their recorded attempts we sampled 300 that ended with a final answer (attempts that hit the step limit or ended in an error were excluded): 150 graded \emph{success} and 150 graded \emph{fail}, spread as evenly as possible across models and preferring distinct tasks. Weak models contribute few successes.
 
 \paragraph{Protocol.} For each sample a reviewer reads the prompt, the model's final answer, the gold answer, the grader's verdict, the answer specification and the sources with their notes, and opens the URLs. The reviewer checks two things: whether the sources support the gold answer, and whether the final answer is really equivalent to it (looking for formatting differences or a different valid reading of the question). The reviewer then records whether the verdict is correct (yes, no, or cannot verify) and, if not, a reason code: ground truth wrong, ambiguous question, equivalent answer rejected for format, wrong answer accepted, or other. Reviewers A and B annotate all samples independently. Reviewer C adjudicates the samples on which they disagree, blind to their labels; the final label is the majority.
 
@@ -48,15 +48,47 @@ Graded \emph{success} & 150 & 147 & 0.980 & 0.943--0.993 \\
 Graded \emph{fail} & 150 & 150 & 1.000 & 0.975--1.000 \\
 \bottomrule
 \end{tabular}
-\caption{Human audit of the grader's verdicts. The false-accept rate is $3/150=0.020$ (0.007--0.057) and the false-reject rate $0/150$ (0.000--0.025).}
+\caption{First human audit of the grader's verdicts. Of the 150 accepted answers, 3 should have been rejected (0.020; 0.007--0.057); of the 150 rejected answers, none should have been accepted (0.000--0.025). The sample is balanced by verdict, so these rates are conditional on the grader's verdict; they are not error rates conditional on the human label, and the overall figure is not an estimate of agreement under the natural mix of outcomes.}
 \label{tab:audit}
 \end{table}
 
-\paragraph{Fixes.} The three overturned verdicts were one harness bug: runs that finished cleanly without an answer (a null final answer) were never graded and kept a \emph{success} status. All three came from one model and were flagged by both reviewers independently; the bug was corrected. The audit also exposed a task about a national park spanning ``four municipalities'' relied on a Wikipedia article whose list of municipalities differs between its Portuguese and English editions, neither of which supports the gold answer. The task was replaced by one built only from census tables, and all tasks were re-checked against this issue.
+\paragraph{Fixes.} The three overturned verdicts were one harness bug: attempts in which the agent called \tool{final\_answer} with an empty value (a null final answer) were never graded and kept a \emph{success} status. These attempts did submit an answer, which is why they were in the sample although attempts that hit the step limit were not. All three came from one model and were flagged by both reviewers independently; the bug was corrected. The audit also exposed a task about a national park spanning ``four municipalities'' relied on a Wikipedia article whose list of municipalities differs between its Portuguese and English editions, neither of which supports the gold answer. The task was replaced by one built only from census tables, and all tasks were re-checked against this issue.
+
+\subsection{Second Human Audit: the Final Pipeline}
+
+The first audit leaves three gaps: it covers only open-weight models, only attempts that submitted an answer, and a pipeline that was changed afterward. Of its 300 answers, 158 belong to tasks that are still in the released file. We therefore audited the final pipeline again.
+
+\paragraph{Sampling.} We drew 60 attempts from the runs behind Table~\ref{tab:leaderboard}: the five API models and eleven open-weight models (Qwen3 at three sizes, Qwen3.5-4B, Qwen3.6-35B-A3B, Qwen3.8-27B, LFM2.5-24B-A2B, S5-Nano, lumi-4B and both Tucano3-35B-A3B checkpoints). Attempts are stratified by how they ended and by the verdict (Table~\ref{tab:audit2}). When an attempt reaches the step limit, the harness asks the model once more for a final answer and grades it like any other; across the 9,360 attempts of the main study this happens 3,879 times and yields a correct answer 36 times, so these attempts form their own strata. Each stratum is split evenly between API and open-weight models, the picks rotate over the models, and a (model, task) pair appears at most once (50 distinct tasks). The protocol and the reviewers are those of the first audit.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcrr@{}}
+\toprule
+\textbf{How the attempt ended} & \textbf{Verdict} & $n$ & \textbf{Upheld} \\
+\midrule
+Answer submitted & correct & 18 & 18 \\
+Answer submitted & wrong & 18 & 18 \\
+Step limit, answer elicited & correct & 8 & 8 \\
+Step limit, answer elicited & wrong & 12 & 12 \\
+Error, no answer & wrong & 4 & 4 \\
+\midrule
+All accepted answers & & 26 & 26 \\
+All rejected answers & & 34 & 34 \\
+\bottomrule
+\end{tabular}
+\caption{Second human audit, on the final pipeline (30 attempts from API models, 30 from open-weight models). Both reviewers upheld every verdict independently, so no adjudication was needed. With 26 and 34 samples, the 95\% upper bounds on the share of mistaken acceptances and rejections are 0.129 and 0.102.}
+\label{tab:audit2}
+\end{table}
+
+\paragraph{Results.} Reviewers A and B agreed with the grader, and with each other, on all 60 samples. The sample is small and stratified, so it bounds the error rates only loosely (Table~\ref{tab:audit2}); its purpose is to check the cases that the first audit could not see.
+
+\paragraph{Consistency of the recorded verdicts.} Three checks need no human judgment. (i)~Re-grading the 5,676 recorded answers of these sixteen runs with the released grader reproduces every stored verdict. (ii)~In all 26 runs of the main study, no attempt has a \emph{success} status without a matching answer; an empty submitted answer occurs three times and is recorded as a failure each time, so the bug found by the first audit does not recur. (iii)~Re-grading the 300 answers of the first audit with the released grader changes seven verdicts, all from accepted to rejected: the three empty answers, and four float answers with more decimals than the prompt requests (for example 13610.0893757503 for a gold value of 13610.09), which the pipeline accepted at the time and the strict precision rule above now rejects.
 
 \subsection{Synthetic Stress Probe}
 
-The audit measures the grader on answers that models produced, all of them numeric. To isolate the grader from models and tasks, and to cover the other types, we wrote 350 cases: for each of the seven types, 25 correct answers in a legitimate surface form (pt-BR thousands grouping, decimal commas, unit text, Roman numerals, long-form dates, declared aliases and units, values inside a declared tolerance) and 25 near misses (off-by-one values, wrong units, reordered lists, substring containment, spelled-out numbers, impossible dates, values just outside a tolerance). The cases run as a unit test through the same code path as evaluation. Table~\ref{tab:stress} reports sensitivity (accepted correct answers) and specificity (rejected wrong answers).
+The audits measure the grader on answers that models produced, all of them numeric. To isolate the grader from models and tasks, and to cover the other types, we wrote 350 cases: for each of the seven types, 25 correct answers in a legitimate surface form (pt-BR thousands grouping, decimal commas, unit text, Roman numerals, long-form dates, declared aliases and units, values inside a declared tolerance) and 25 near misses (off-by-one values, wrong units, reordered lists, substring containment, spelled-out numbers, impossible dates, values just outside a tolerance). The cases run as a unit test through the same code path as evaluation. Table~\ref{tab:stress} reports sensitivity (accepted correct answers) and specificity (rejected wrong answers).
 
 \begin{table}[h]
 \centering
