@@ -29,6 +29,8 @@ where the 512-token reserve absorbs differences between its own token count and 
 
 Open-weight models were served with vLLM in bfloat16; API models were called through LiteLLM. Sampling temperature, nucleus threshold, and seed were left unset, so each backend used its defaults. Table~\ref{tab:runconfig} lists the settings that varied between studies. Context windows and per-step generation budgets follow each model's limits: 262,144 and 8,192 tokens for the Qwen3.5, Qwen3.6, Qwen3.8, S5-Nano, and lumi models; 40,960 and 4,096 for Qwen3; 131,072 and 8,192 for Tucano3-35B-A3B; and 32,768 and 4,096 for the smaller Tucano3 models and AMALIA.
 
+\paragraph{Compute budget.} We estimate that self-hosted inference across our experiments used approximately 1,070 GPU-hours and 321~kWh of GPU energy, based on experiment runtimes and the inference cluster configuration. Each node had two AMD EPYC Milan CPUs (64 cores and 128 threads each, at 2.00~GHz), 512~GB of DDR4-3200 RAM, and up to eight NVIDIA A40 GPUs with 48~GB of memory each. Depending on the model, inference used one, two, or eight GPUs in parallel. These estimates exclude compute and energy on external API providers' infrastructure.
+
 \begin{table}[h]
 \centering
 \footnotesize

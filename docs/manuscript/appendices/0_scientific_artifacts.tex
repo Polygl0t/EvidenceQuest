@@ -1,0 +1,16 @@
+\section{Scientific Artifacts}
+\label{app:artifacts}
+
+All materials required to reproduce, audit, or extend this work are publicly available. The harness repository includes the agent loop, the grader and its tests, the mock server for the local environment, the snapshot builder, the analysis scripts, and the leaderboard. The dataset repository contains 120 tasks, each with its prompt, gold answer, answer type, and source list. In a separate folder, it also provides the frozen snapshot served by the local environment (8,977 items, built on 2026-11-06, with a manifest of checksums). The traces repository provides a complete record of every run reported in this study, including configuration, per-attempt verdicts, full traces and tool calls for the main study, both closed-book rounds, the live and local runs, the reasoning study, as well as the samples and review sheets from both grader audits.
+
+\paragraph{Location.} These artifacts are publicly accessible via the URLs below:
+
+\begin{itemize}
+    \item Harness: \redact{\href{https://github.com/Polygl0t/EvidenceQuest}{github.com/Polygl0t/EvidenceQuest}}
+    \item Tasks: \redact{\href{https://huggingface.co/datasets/Polygl0t/EvidenceQuest}{hf.co/datasets/Polygl0t/EvidenceQuest}}
+    \item Traces: \redact{\href{https://huggingface.co/datasets/Polygl0t/EvidenceQuest-traces}{hf.co/datasets/Polygl0t/EvidenceQuest-traces}}
+\end{itemize}
+
+\paragraph{Licenses and intended use.} The code and tasks are released under the Apache~2.0 license. The traces consist of model outputs and tool observations collected during evaluation; original sources retain their respective licenses and terms of use. The snapshot redistributes third-party pages and API responses as captured, which remain subject to their sources' terms (Ethics Statement). These artifacts are intended for the evaluation and analysis of tool-using agents.
+
+\paragraph{Versioning.} Results depend on the task file, the system prompt, and the snapshot. Each run records its hashes, and the harness downloads the snapshot at a specific revision of the dataset repository. This ensures that reported results can be traced to the exact version on which they were measured.
