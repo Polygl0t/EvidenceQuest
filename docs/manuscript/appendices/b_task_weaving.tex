@@ -3,7 +3,7 @@
 
 \subsection{Task Format and Sources}
 
-A task is one JSON object with an identifier (the MD5 hash of the prompt), the prompt in pt-BR, the gold answer, the answer specification read by the grader (\tool{answer\_type} and, optionally, aliases, units, tolerances and list ordering), and a \tool{sources} list. Each source is a URL and a one-line note that states the fact the URL proves, written as the tools display it (e.g., ``7851 habitantes''). The harness reads only the prompt, the gold answer and the answer specification; the sources can never affect a score. They serve reviewers, who can verify an answer without redoing the research, and the snapshot builder, which derives from them what the offline environment must contain (Appendix~\ref{app:environment}).
+A task is one JSON object with an identifier (the MD5 hash of the prompt), the prompt in pt-BR, the gold answer, the answer specification read by the grader (\tool{answer\_type} and, optionally, aliases, units, tolerances and list ordering), and a \tool{sources} list. Each source is a URL and a one-line note that states the fact the URL proves, written as the tool displays it (e.g., ``7851 habitantes''). The harness reads only the prompt, the gold answer and the answer specification; the sources can never affect a score. They serve reviewers, who can verify an answer without redoing the research, and the snapshot builder, which derives what the offline environment must contain from them (Appendix~\ref{app:environment}).
 
 The 120 tasks carry 414 source entries (2--8 per task). Table~\ref{tab:sources} shows their distribution.
 \begin{table}[h]
@@ -93,19 +93,19 @@ The source list of task A has two entries: the Wikipedia article that gives the 
 
 \subsection{Why Closed-Book Resistance Cannot Be Predicted}
 
-Our working assumption is that the whole public internet is potentially known to the model. The sources we use are public, long-lived and heavily mirrored, which is what makes them good evidence and also what places them in training data. Six observations from our probing rounds explain why authoring-time intuition fails. (i)~Fame is a weak proxy: models reproduced census populations of small municipalities. (ii)~Recall is stochastic: several tasks were solved in one of five attempts, so a single probe under-reports leakage. (iii)~Derived values are free once the operands are recalled, since arithmetic is deterministic. (iv)~Small value spaces (an author count, a one-digit page count) can be hit by chance. (v)~The target moves with every model generation, and different models know different things. (vi)~Identification does not help if the entity is known: ``where was X born?'' followed by a lookup is two recalls for a model that knows both.
+Our working assumption is that the whole public internet is potentially known to the model. The sources we use are public, long-lived, and heavily mirrored, making them strong evidence and also putting them in training data. Six observations from our probing rounds explain why authoring-time intuition fails. (i)~Fame is a weak proxy: models reproduced census populations of small municipalities. (ii)~Recall is stochastic: several tasks were solved in one of five attempts, so a single probe under-reports leakage. (iii)~Derived values are free once the operands are recalled, since arithmetic is deterministic. (iv)~Small value spaces (an author count, a one-digit page count) can be hit by chance. (v)~The target moves with every model generation, and different models know different things. (vi)~Identification does not help if the entity is known: ``where was X born?'' followed by a lookup is two recalls for a model that knows both.
 
-The construction-time probes used models from three families (GPT-6, GLM-5.3 and DeepSeek-V4). Under the rules below, 87\% of candidate tasks resisted these probes on average; the remainder were moved to a rejected set and rebuilt.
+The construction-time probes used models from three families (GPT-6, GLM-5.3 and DeepSeek-V4). Under the rules below, 87\% of candidate tasks resisted these probes on average.
 
 \subsection{The Twelve Hardness Rules}
 
 \begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=3pt]
-\item \textbf{Assume the headline fact is in the weights.} The hinge of a task must live in a table, a footnote, an annex or an administrative record.
-\item \textbf{Never state a value the answer depends on.} Identifiers count as values: an arXiv identifier encodes a date, a DOI a registrant and year.
+\item \textbf{Assume the headline fact is in the weights.} The hinge of a task must live in a table, a footnote, an annex, or an administrative record.
+\item \textbf{Never state a value the answer depends on.} Identifiers count as values, e.g., an arXiv identifier encodes a date, a DOI a registrant and year.
 \item \textbf{Never name the entity the model has to identify.} Describe it by attributes, so that the first hop is a lookup and not a name match.
 \item \textbf{Prefer entity identification over value lookup.} Filtering and intersecting forces enumeration; a lookup on a named entity degenerates into recall.
 \item \textbf{Treat census tables as famous, area included.} Headline census totals are memorized even for mid-sized cities, and area is repeated in every infobox. Area is better used as an identifier (``the largest municipality of the state'') than as an operand.
-\item \textbf{Retire the ``year gap between two famous companies'' shape.} Founding years of well-known companies are free recall however the arithmetic is arranged.
+\item \textbf{Retire the ``year gap between two famous companies'' shape.} Founding years of well-known companies are free recall.
 \item \textbf{Retire famous-paper bibliometrics.} Use mid-tail works and fields that are not in the abstract.
 \item \textbf{Ban textbook constants and world records as hinges.}
 \item \textbf{Make every expression depend on at least two retrieved values.} Perturbing any operand must change the result; reject canceling sub-expressions and expressions dominated by a constant.
@@ -114,7 +114,7 @@ The construction-time probes used models from three families (GPT-6, GLM-5.3 and
 \item \textbf{Probe before shipping, and never repeat a shape.} A task must fail without tools and succeed with them; expression skeletons are unique across the dataset.
 \end{enumerate}
 
-In the released set these rules translate into the following levers: more hops and sources per task; interdependent steps, in which the first lookup selects the entity of the next; non-headline variables such as municipal GDP and its sectoral components; hand-built expressions that are unique dataset-wide; cross-domain joins (a bibliographic record woven with a statistical value); aggregates over sets that need a whole table; people described by attributes and chosen from the mid-tail (8--22 Wikidata sitelinks); and large value spaces. Every operand was fetched live, re-derived in a second pass with the cache bypassed, and stored with its source note.
+In the released set, these rules translate into the following levers: more hops and sources per task; interdependent steps, in which the first lookup selects the entity of the next; non-headline variables such as municipal GDP and its sectoral components; hand-built expressions that are unique dataset-wide; cross-domain joins (a bibliographic record woven with a statistical value); aggregates over sets that need a whole table; people described by attributes and chosen from the mid-tail (8--22 Wikidata sitelinks); and large value spaces. Every operand was fetched live, re-derived in a second pass with the cache bypassed, and stored with its source note.
 
 \subsection{Trade-offs}
 

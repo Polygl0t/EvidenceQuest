@@ -3,7 +3,7 @@
 
 \subsection{The Search Backend as a Confounder}
 
-Table~\ref{tab:ddg} compares two runs of the same model (Qwen3.6-35B-A3B), prompt and tool set on an earlier, 100-task version of the benchmark that drew mainly on Wikipedia. Only the provider behind \tool{web\_search} differs: DuckDuckGo, which is free, or Google through a paid API.
+Table~\ref{tab:ddg} compares two runs of the same model (Qwen3.6-35B-A3B), prompt, and tool set on an earlier, 100-task version of the benchmark that drew mainly on Wikipedia. Only the provider behind \tool{web\_search} differs: DuckDuckGo (free) or Google via a paid API.
 
 \begin{table}[h]
 \centering
@@ -30,7 +30,7 @@ Failures at the step limit & 27 of 44 & 1 of 17 \\
 
 The agent's reasoning is the same in both runs; it collapses only when it has to search. Failed tasks used 10.1 searches on average with DuckDuckGo (1.6 for solved ones), because the agent re-issues near-identical queries when it gets nothing useful. A dedicated Wikipedia tool cushioned the damage: it was called 2.3 times as often in the DuckDuckGo run, never returned an empty observation, and solved tasks after empty web searches.
 
-\paragraph{Mitigations before the snapshot.} We responded in three stages. First, the empty-result message of the search tool was changed to point the agent to Wikipedia, and the Wikipedia tool, which matches article titles, was changed to return the closest titles when no exact match exists (previously 41\% of its calls missed). Second, each source family that the tasks cite was fronted by a structured tool (Table~\ref{tab:tools}), so that every task can be answered without \tool{web\_search}, which remains available as a general-purpose alternative. The design is deliberately redundant: a run should not collapse when the search backend misbehaves. Third, when live runs kept failing for reasons outside the agent (\S\ref{sec:livelocal}), we introduced the local mode.
+\paragraph{Mitigations before the snapshot.} We responded in three stages. First, we changed the empty-result message of the search tool to point the agent to Wikipedia, and we changed the Wikipedia tool, which matches article titles, to return the closest titles when no exact match exists (previously 41\% of its calls missed). Second, each source family that the tasks cite was fronted by a structured tool (Table~\ref{tab:tools}), so that every task can be answered without \tool{web\_search}, which remains available as a general-purpose alternative. The design is deliberately redundant: a run should not collapse when the search backend misbehaves. Third, when live runs kept failing for reasons outside the agent (\S\ref{sec:livelocal}), we introduced the local mode.
 
 \begin{table}[h]
 \centering
@@ -55,9 +55,9 @@ The agent's reasoning is the same in both runs; it collapses only when it has to
 
 \subsection{The Local Snapshot}
 
-In local mode a mock API server answers every network tool from a frozen snapshot. Each tool takes a base URL, so only the transport changes: tool names, arguments, output formats and error messages are the same, and tools that print provenance URLs print the live ones.
+In local mode, a mock API server answers every network tool from a frozen snapshot. Each tool takes a base URL, so only the transport changes: tool names, arguments, output formats, and error messages are the same, and tools that print provenance URLs print the live ones.
 
-\paragraph{Contents.} Table~\ref{tab:snapshot} lists the 8,977 servable items of the snapshot used in this paper (built on 2026-11-06; 1.7\,GB). The builder derives its work list from the \tool{sources} of the tasks and adds 5--10 near-miss confounders per source, the pages harvested while searching for them, and the IBGE tables in full. A separate provenance file, never read by the server, records the role of each item (gold, confounder, harvested, bulk) and answer-leak flags for audits; a third file keeps raw live responses captured at build time, against which local answers are checked. A manifest stores the schema version, the snapshot date, the hash and row count of every file, and the library versions used to render pages. The raw responses downloaded by the builder are archived, so the snapshot can be rebuilt offline.
+\paragraph{Contents.} Table~\ref{tab:snapshot} lists the 8,977 servable items of the snapshot used in this paper (built on 2026-11-06; 1.7\,GB). The builder derives its work list from the \tool{sources} of the tasks and adds 5--10 near-miss confounders per source, the pages harvested while searching for them, and the IBGE tables in full. A separate provenance file, never read by the server, records the role of each item (gold, confounder, harvested, bulk) and answer-leak flags for audits; a third file keeps raw live responses captured at build time, against which local answers are checked. A manifest stores the schema version, the snapshot date, the hash and row count of every file, and the library versions used to render pages. The builder archives the raw responses it downloads so the snapshot can be rebuilt offline.
 
 \begin{table}[h]
 \centering
@@ -82,7 +82,7 @@ Total & 8,977 & \\
 \label{tab:snapshot}
 \end{table}
 
-\paragraph{Serving.} The server is task-agnostic: it receives no task identifier and never reads which documents are gold. Exact keys (URLs, DOIs, arXiv identifiers, Wikipedia titles) are canonicalised and looked up. IBGE queries are sliced from the stored tables into the response layout of the corresponding API. Free-text queries (web, Wikipedia search, arXiv, Crossref) are ranked with an in-house BM25 with a fixed tokenizer, accent folding and ties broken by document identifier. Anything outside the snapshot behaves as ``nothing found'' in the native format of the service: a 404 page, a missing article, an unknown DOI. Deterministic live failures are reproduced; for example, Wikipedia refuses the default client of \tool{visit\_webpage} with a 403 in both environments. A guard blocks non-loopback network access during local runs.
+\paragraph{Serving.} The server is task-agnostic: it receives no task identifier and never reads which documents are gold. Exact keys (URLs, DOIs, arXiv identifiers, Wikipedia titles) are canonicalized and looked up. IBGE queries are sliced from the stored tables into the corresponding API response layout. Free-text queries (web, Wikipedia search, arXiv, Crossref) are ranked with an in-house BM25 with a fixed tokenizer, accent folding and ties broken by document identifier. Anything outside the snapshot behaves as ``nothing found'' in the native format of the service: a 404 page, a missing article, an unknown DOI. Deterministic live failures are reproduced; for example, Wikipedia refuses the default client of \tool{visit\_webpage} with a 403 in both environments. A guard blocks non-loopback network access during local runs.
 
 \paragraph{Verification.} A verification command replays every source of every task through the standard tools against the snapshot, with the network blocked, and reports which tasks are fully derivable from it; integrity checks compare file hashes with the manifest. Runs record the snapshot hash and date in their configuration and in the run signature, so a checkpoint cannot be resumed against another snapshot, and users are asked to pin the repository revision from which they download it.
 
